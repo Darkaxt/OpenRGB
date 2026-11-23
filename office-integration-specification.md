@@ -1944,3 +1944,23 @@ Keep DPI/surface lifecycle synchronized and no work while hidden.
     no plugin failure. Result: acceptance met (Ambient CI 43656501294; owner
     23600, task result 0). Not verified: the rendered tray (no desktop capture).
     Delivery receipt: office-validation/delivery-0.9.19.md.
+62. COMPLETE — 0.9.20 capture release cannot freeze output. Report (user,
+    2026-11-23): "Why is ambilight not working over my corsair keyboard now?"
+    Evidence: the journal stopped at 2026-11-22 16:45:06Z on
+    capture_release_begin session_close (source switch to a new wallpaper
+    Progman window). A cdb stack of owner 23600 showed the "Office capture and
+    output" thread blocked in GraphicsCaptureSession::Close → ICaptureSession::
+    StopCapture (ALPC to the capture server) ~23 h later. All output, health
+    events and the control server were stalled, not only the K95. Decision:
+    unsubscribe on the output thread, then close session/pool/item on a
+    detached release thread that pins the plugin module
+    (FreeLibraryAndExitThread); status reports capture_releases_pending.
+    Acceptance: capture test with a never-answering release hook proves stop
+    returns at once and the thread finishes once released; Ambient CI green;
+    verified package; deployed; owner still running after 90 s. Result:
+    acceptance met (Ambient 291cd3b, CI 45203811616; owner 3416, task result
+    0; capture active, Corsair online, output frames and LED writes advancing).
+    The hung owner 23600 did not finish a graceful stop within 60 s and was
+    terminated after identity verification. Open: the reported numpad failure
+    is not diagnosed (Windows NumLock on, Mouse Keys off, no iCUE); see the
+    delivery receipt. Delivery receipt: office-validation/delivery-0.9.20.md.
