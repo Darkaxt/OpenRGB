@@ -1961,6 +1961,6 @@ Keep DPI/surface lifecycle synchronized and no work while hidden.
     acceptance met (Ambient 291cd3b, CI 45203811616; owner 3416, task result
     0; capture active, Corsair online, output frames and LED writes advancing).
     The hung owner 23600 did not finish a graceful stop within 60 s and was
-    terminated after identity verification. Open: the reported numpad failure
-    is not diagnosed (Windows NumLock on, Mouse Keys off, no iCUE); see the
-    delivery receipt. Delivery receipt: office-validation/delivery-0.9.20.md.
+    terminated after identity verification. The reported numpad failure cleared
+    after the restart (user confirmed); the mechanism is not determined and
+    no driver change was made. Delivery receipt: office-validation/delivery-0.9.20.md.

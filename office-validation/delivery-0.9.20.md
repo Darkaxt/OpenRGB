@@ -25,8 +25,8 @@ Capture session release can no longer freeze all output (spec stage 62).
 - The plugin hash matches its manifest.
 - Snapshot: wallpaper mode, capture active, releases pending 0, Corsair online, output frames and LED writes advancing.
 
-## Open
+## Numpad
 
-- Numpad report not diagnosed. Windows NumLock reads on, Mouse Keys off, iCUE is not running. The K95 driver sets Corsair special-function software mode at init (upstream behaviour). Not changed without evidence.
+- Numpad: the user confirmed it works after the owner restart (2026-11-23). It failed while the old owner was hung and recovered with the fresh K95 init. The exact mechanism is not determined; no driver change was made.
 
 No lighting experiment or Wallpaper Engine restart occurred.
