@@ -30,3 +30,5 @@ Capture session release can no longer freeze all output (spec stage 62).
 - Numpad: the user confirmed it works after the owner restart (2026-11-23). It failed while the old owner was hung and recovered with the fresh K95 init. The exact mechanism is not determined; no driver change was made.
 
 No lighting experiment or Wallpaper Engine restart occurred.
+
+User report (2026-11-23): during the failure the K95 showed rainbow (its hardware effect) after switching the keyboard between both laptops. That fits the frozen output: the reconnected keyboard was re-registered but never received ambient frames. All K95 reconnects in the old owner's log (from 724273995 ms) came after the freeze (664097739 ms), so a live reconnect repaint has not yet been observed on this build. CI covers Corsair hot-add.
