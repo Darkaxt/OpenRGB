@@ -1964,3 +1964,13 @@ Keep DPI/surface lifecycle synchronized and no work while hidden.
     terminated after identity verification. The reported numpad failure cleared
     after the restart (user confirmed); the mechanism is not determined and
     no driver change was made. Delivery receipt: office-validation/delivery-0.9.20.md.
+63. COMPLETE (host fix, no release) — Ambilight did not start at boot,
+    2026-11-29. Evidence: startup-last.json "Native owner exited before
+    readiness"; the native log has a bind failure on 127.0.0.1:6742 ("Error
+    code: 2" — upstream logs errno, not WSAGetLastError). The headless owner
+    exits when its SDK server is offline. winnat had reserved TCP 6697-6796
+    because the TCP dynamic port range (IPv4 and IPv6) started at 1024. Fix via
+    the elevation broker: dynamic TCP range restored to the Windows default
+    49152-65535 and winnat restarted (no WSL distribution running). Result: the
+    sign-in task returned 0, owner 34384 listening on 6742 and still running
+    after 90 s.
