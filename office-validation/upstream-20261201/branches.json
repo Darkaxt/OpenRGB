@@ -1,0 +1,433 @@
+{
+  "repository": "Darkaxt/OpenRGB",
+  "origin": "https://github.com/Darkaxt/OpenRGB.git",
+  "upstream": "https://gitlab.com/CalcProgrammer1/OpenRGB.git",
+  "protected": [
+    "codex/govee-office",
+    "master"
+  ],
+  "remove": {},
+  "keep": {
+    "add-ddp-controller": {
+      "sha": "a0dce7d4714fe5cc03b17067b1de680b0dd3be0f",
+      "reason": "unique or unverified history preserved"
+    },
+    "amd_adl_pci_ids": {
+      "sha": "541c62aa304944af05e538aed152201fa218b10b",
+      "reason": "unique or unverified history preserved"
+    },
+    "amd_adl_smbus_test": {
+      "sha": "c1c9954c5d34942ecb80f948288eff6bf18eea8e",
+      "reason": "unique or unverified history preserved"
+    },
+    "amd_wraith_prism_direct": {
+      "sha": "ef0c341c72408a8821e9d5feef5eeadd3818764a",
+      "reason": "unique or unverified history preserved"
+    },
+    "appimage_fix": {
+      "sha": "31c7bbfaed3d31628e9dfab648183373e8598640",
+      "reason": "unique or unverified history preserved"
+    },
+    "aura_ene_gpu_test": {
+      "sha": "1dcc09445b6cac876ee3d76f544f0da0b0ab610d",
+      "reason": "unique or unverified history preserved"
+    },
+    "auto_start_merge": {
+      "sha": "abc41d3f0d4bae1c8e24480ea79dbb7010c5db6a",
+      "reason": "unique or unverified history preserved"
+    },
+    "basic_i2c": {
+      "sha": "520c8a8938313ffe3ef4db90b6a81c80cd1be05b",
+      "reason": "unique or unverified history preserved"
+    },
+    "blade_14_2021_klm": {
+      "sha": "0d917fd29943b0f54f94f3210f10db54951aace9",
+      "reason": "unique or unverified history preserved"
+    },
+    "codex/govee-office": {
+      "sha": "1d63184a6efe40c06112dcad297aca73cdbed636",
+      "reason": "active/default/release/rollback ref"
+    },
+    "codex/upstream-maintenance-20261201": {
+      "sha": "8045d0c3e2527c032d37209de2f6d856cc88b8b3",
+      "reason": "active/default/release/rollback ref"
+    },
+    "commander_core_xt": {
+      "sha": "92553da002e0e9de25a985981887c183f59a60f2",
+      "reason": "unique or unverified history preserved"
+    },
+    "corsair_lighting_node_test": {
+      "sha": "32df88ec7a45c42e4d303f1f5a6f45c389be48b1",
+      "reason": "unique or unverified history preserved"
+    },
+    "corsair_mm700_merge": {
+      "sha": "9ea43452ba4540fd8eed7b2ff0d9aac7d3fde203",
+      "reason": "unique or unverified history preserved"
+    },
+    "corsair_ram_test": {
+      "sha": "b3485cc080078cb514671204610f70d7371bb864",
+      "reason": "unique or unverified history preserved"
+    },
+    "corsair_timeout_test": {
+      "sha": "16bf0d918aabe5fbe0d8c13e02c762638d099384",
+      "reason": "unique or unverified history preserved"
+    },
+    "cryorig_h7_quad_lumi": {
+      "sha": "62e4e23945b2ff5f045ff6f5830331add8ab8ea8",
+      "reason": "unique or unverified history preserved"
+    },
+    "detection_manager": {
+      "sha": "95013ebf0cd07f9a735baf719eb2c48be5ef5c11",
+      "reason": "unique or unverified history preserved"
+    },
+    "devel_test": {
+      "sha": "d2187ea3e08d8c9e4b7486800e65cbddf167722d",
+      "reason": "unique or unverified history preserved"
+    },
+    "dmx_devel": {
+      "sha": "7cb87dca3edd9a642e52ace4741f2ed82aeeaadc",
+      "reason": "unique or unverified history preserved"
+    },
+    "documentation_update": {
+      "sha": "eb38a9c6c6e351703b31b92e377207e6a0b1e485",
+      "reason": "unique or unverified history preserved"
+    },
+    "ene_byte_only_test": {
+      "sha": "bb982763252126a7157143c9fce402c8e0a1dca0",
+      "reason": "unique or unverified history preserved"
+    },
+    "galax_kfa_1070": {
+      "sha": "69c0b7f9cf760a5565b29289b4320f9ee2de62a9",
+      "reason": "unique or unverified history preserved"
+    },
+    "gigabyte_dram": {
+      "sha": "dd5a83788a456bf5b037fe746a328f3acb83df34",
+      "reason": "unique or unverified history preserved"
+    },
+    "govee": {
+      "sha": "cc7ef576fdeac44a2ebbc2a401034a4a87143e9b",
+      "reason": "unique or unverified history preserved"
+    },
+    "hidapi_wrapper_devel": {
+      "sha": "83764d8cfba2fd3fb3e47a6dd55cd37ac7e70a29",
+      "reason": "unique or unverified history preserved"
+    },
+    "hueplusplus_1.2.0": {
+      "sha": "4e06cfab3a32c806ba7e780ba3924b8118d5640b",
+      "reason": "unique or unverified history preserved"
+    },
+    "hyperflux_fixes": {
+      "sha": "87b253502b5fca94a1b63717c745735110f0bedb",
+      "reason": "unique or unverified history preserved"
+    },
+    "hyperx_quadcast_s": {
+      "sha": "97ffc769f57be82e1bbf100aca6dfaf58eef1f22",
+      "reason": "unique or unverified history preserved"
+    },
+    "hyte_cnvs": {
+      "sha": "1d9fe7ac3614109c9674585a33703e17acd96480",
+      "reason": "unique or unverified history preserved"
+    },
+    "hyte_cnvs_serial": {
+      "sha": "d0ed8cae00324b95fd3f933633fca8ebf523bd97",
+      "reason": "unique or unverified history preserved"
+    },
+    "jginyue_usb": {
+      "sha": "38d60011f925dded86b259cc2c368cc7c94776c7",
+      "reason": "unique or unverified history preserved"
+    },
+    "k70_pro": {
+      "sha": "e9a6a8c8f0f57ee8c8502d6c979c9a3ba03379eb",
+      "reason": "unique or unverified history preserved"
+    },
+    "klm_blackwidow_chroma": {
+      "sha": "adc2b2750c1c25e76ed905b48cddc5b9fe3ef550",
+      "reason": "unique or unverified history preserved"
+    },
+    "klm_blade_14_2021": {
+      "sha": "accc515c65aa117eabeb2760ae26e2bb6b2f9957",
+      "reason": "unique or unverified history preserved"
+    },
+    "lifx-multizone": {
+      "sha": "43b4b134bd9399b10d56e33cc55b3d90fc9dca1f",
+      "reason": "unique or unverified history preserved"
+    },
+    "mac_build_fix": {
+      "sha": "877c033c10337fd0315652bf44a9e6b666f7c837",
+      "reason": "unique or unverified history preserved"
+    },
+    "macos_qt5and6_ci": {
+      "sha": "b79cf72f8434df99fccae7e11cdddcdefa9afce2",
+      "reason": "unique or unverified history preserved"
+    },
+    "manual_devices": {
+      "sha": "4a3299d7cab121933e9284a7767edb0ccbeb4854",
+      "reason": "unique or unverified history preserved"
+    },
+    "master": {
+      "sha": "8f3ee202f7abe171e26372cfdc53256593d03ff3",
+      "reason": "active/default/release/rollback ref"
+    },
+    "mbedtls_3.6.2": {
+      "sha": "81c073c424a1365fb2584aa7b34bf7d44a495da9",
+      "reason": "unique or unverified history preserved"
+    },
+    "mr_2691": {
+      "sha": "9d1bfcab7d41fdd9f869def123d4c830fb6d7060",
+      "reason": "unique or unverified history preserved"
+    },
+    "mr_2840": {
+      "sha": "5a8f6e789ec6c5f65da99c5e1fb04b1664a98621",
+      "reason": "unique or unverified history preserved"
+    },
+    "mr_2997": {
+      "sha": "587a706f2873e7632ff835f9d8fda98d70e4d957",
+      "reason": "unique or unverified history preserved"
+    },
+    "mr_829": {
+      "sha": "711e37e6a61fe9ff45694cf371ee55aab63207cd",
+      "reason": "unique or unverified history preserved"
+    },
+    "msi_162_fix": {
+      "sha": "564bbd9fda72256c85ec2d83fdceeb71c3d6eedf",
+      "reason": "unique or unverified history preserved"
+    },
+    "msi_cleanup": {
+      "sha": "2fb7424c696b72b57d4aefb121f53488389dec67",
+      "reason": "unique or unverified history preserved"
+    },
+    "msi_rx_5700": {
+      "sha": "d1fc2d62c9750c8c0d041ca8ff748b5150da0d28",
+      "reason": "unique or unverified history preserved"
+    },
+    "nanoleaf_squash": {
+      "sha": "abae94e0d2fef48b2554de940385ef39ea966583",
+      "reason": "unique or unverified history preserved"
+    },
+    "next_active_profile": {
+      "sha": "e502681cad17dc81d5d0a6e6f95e6db72263358c",
+      "reason": "unique or unverified history preserved"
+    },
+    "next_hotplug": {
+      "sha": "58d0939553b4c3635bd261064299cb25f8f9b835",
+      "reason": "unique or unverified history preserved"
+    },
+    "next_logmanager_sdk": {
+      "sha": "7d75432b69775e036d5a23a5fdc77a5a234ecfcc",
+      "reason": "unique or unverified history preserved"
+    },
+    "next_old": {
+      "sha": "eccfcb12597ef40ff872523efe2b24b3e3dbc0a4",
+      "reason": "unique or unverified history preserved"
+    },
+    "next_plugin_api": {
+      "sha": "fd597b046286b2d3d02ea032e60780da3dce29c3",
+      "reason": "unique or unverified history preserved"
+    },
+    "next_profile_editor": {
+      "sha": "012c6c45f1b30e55e9bf4259fcff6e63516ccfe3",
+      "reason": "unique or unverified history preserved"
+    },
+    "next_profile_updates": {
+      "sha": "4bc848e2f15b026d8aba504a9aa56b8e7b2d4baf",
+      "reason": "unique or unverified history preserved"
+    },
+    "next_rework": {
+      "sha": "648b28633845579b9c639163ea120ee6953b0f5d",
+      "reason": "unique or unverified history preserved"
+    },
+    "next_rgbcontroller_json_settings": {
+      "sha": "c0826fbe833f45689ecaa0580a5b9c017cc9bd2d",
+      "reason": "unique or unverified history preserved"
+    },
+    "next_tab_resize": {
+      "sha": "f710fb77096bcd80808eb70badd17444c4c8e240",
+      "reason": "unique or unverified history preserved"
+    },
+    "next_unique_ids": {
+      "sha": "bd68d8801be38ccc0cddcab19603cc69614c2e2c",
+      "reason": "unique or unverified history preserved"
+    },
+    "nxzt_kraken_x53": {
+      "sha": "e1647b7839a904692035837ece87f1cf59b33c8d",
+      "reason": "unique or unverified history preserved"
+    },
+    "nzxt_rgb_fan_2011": {
+      "sha": "757068819dacf417858558be4f607d6920e06d78",
+      "reason": "unique or unverified history preserved"
+    },
+    "palit_gpu_rework": {
+      "sha": "1ec912cd39db181106b9af07181168e04531d577",
+      "reason": "unique or unverified history preserved"
+    },
+    "pawnio": {
+      "sha": "d8b02f60579b5940fd027d6524b555c589751436",
+      "reason": "unique or unverified history preserved"
+    },
+    "pawnio_api_rework": {
+      "sha": "8f1c1a8226a99f4d04b267b22c85b53ab24a38d1",
+      "reason": "unique or unverified history preserved"
+    },
+    "pawnio_rc2_test": {
+      "sha": "82ae2c9a1477ab6fb304c96e8f0522e820ec3113",
+      "reason": "unique or unverified history preserved"
+    },
+    "pawnio_timing_debug": {
+      "sha": "449ef648acfd681356040505a3a9c249c9704ccd",
+      "reason": "unique or unverified history preserved"
+    },
+    "philips_hue": {
+      "sha": "01da9cd9dd9db96f3e5466d0061cb8ac29d6e1a3",
+      "reason": "unique or unverified history preserved"
+    },
+    "philips_hue_development": {
+      "sha": "d8631f1fe35265afa5fec0d8666706ed6319cebe",
+      "reason": "unique or unverified history preserved"
+    },
+    "philips_hue_rebase": {
+      "sha": "d56415e904c1afb72079bf7ffc00a783e0c95ae4",
+      "reason": "unique or unverified history preserved"
+    },
+    "plugins_merge": {
+      "sha": "84e747d4960ddd13e1c5648c3993a1157fe1421b",
+      "reason": "unique or unverified history preserved"
+    },
+    "polychrome_usb_merge": {
+      "sha": "2249c914727c980709952feec2e4fc23191e8c36",
+      "reason": "unique or unverified history preserved"
+    },
+    "profile_load_improvements": {
+      "sha": "0e07d222db9b3cac32a179776a9414dfca1d65bf",
+      "reason": "unique or unverified history preserved"
+    },
+    "qt6_linux_updates": {
+      "sha": "c0dc56d21d9da7cd3330fe6cbe04e17820d82b95",
+      "reason": "unique or unverified history preserved"
+    },
+    "razer_basilisk_v4_pro": {
+      "sha": "9e1015e95503f680910d7f1dc92b2ff76a15ce0f",
+      "reason": "unique or unverified history preserved"
+    },
+    "razer_blackwidow_v3_test": {
+      "sha": "43a185dae12c224f69ac48b00bd4cc30e6e8f491",
+      "reason": "unique or unverified history preserved"
+    },
+    "razer_chroma_argb": {
+      "sha": "ba6949f75dc534d65bc66bc0e56566ce8e348f70",
+      "reason": "unique or unverified history preserved"
+    },
+    "razer_core_ipu": {
+      "sha": "984f93ce8c1472f95c9caa28fa0144abb6bb8464",
+      "reason": "unique or unverified history preserved"
+    },
+    "razer_leviathan_v2": {
+      "sha": "1c9343d7346da205d8ce3b231481071a9080fd58",
+      "reason": "unique or unverified history preserved"
+    },
+    "razer_matrix_type_cleanup": {
+      "sha": "d8fe170172b8fb7801e1565f171e8fc12a61c6b7",
+      "reason": "unique or unverified history preserved"
+    },
+    "razer_turret_for_xbox_one": {
+      "sha": "007678bdae708fac2bea0f7e055f2721f52bc5b4",
+      "reason": "unique or unverified history preserved"
+    },
+    "release_0.9_patch": {
+      "sha": "003c3e0af1714dd577084ad4a27ca1edec03c4bb",
+      "reason": "active/default/release/rollback ref"
+    },
+    "release_candidate_1.00rc1": {
+      "sha": "292944ad176759a2aea1abeae07bbf5829166bc6",
+      "reason": "active/default/release/rollback ref"
+    },
+    "revert-67fbdceb": {
+      "sha": "1b35bd294268a1776c92bc480a1654a53d03485f",
+      "reason": "unique or unverified history preserved"
+    },
+    "rog_ally_init_and_brightness": {
+      "sha": "0b0f30642caa1bc175ff1d3c003aa243b2020e49",
+      "reason": "unique or unverified history preserved"
+    },
+    "rpi-ci": {
+      "sha": "ea1385d738bd8cf60eb74c432b4e65cd7545ced6",
+      "reason": "unique or unverified history preserved"
+    },
+    "seagate_firecuda_hdd": {
+      "sha": "1836212e82bd9c3b3e025f9a8449be61f5a173ec",
+      "reason": "unique or unverified history preserved"
+    },
+    "segments": {
+      "sha": "a9995798dcb724bd7cb332f920822cae48f9e318",
+      "reason": "unique or unverified history preserved"
+    },
+    "server_name": {
+      "sha": "79626906a50200d3f18804f6f35cbc33774101bf",
+      "reason": "unique or unverified history preserved"
+    },
+    "service": {
+      "sha": "069b0d1d3e6c0647b7b7292bdf4d6cbb8593029b",
+      "reason": "unique or unverified history preserved"
+    },
+    "smbus_tools_update": {
+      "sha": "e79af523c0eb66bdfa2a9e166c0d5eb896c6d56c",
+      "reason": "unique or unverified history preserved"
+    },
+    "srgbmods_pico_controller": {
+      "sha": "59483f257f43e68f5cece6939416befa4d6545bf",
+      "reason": "unique or unverified history preserved"
+    },
+    "udev_rules_detect": {
+      "sha": "21487cf8d89da390c2cbb993da396490243c028c",
+      "reason": "unique or unverified history preserved"
+    },
+    "update_to_version_0.9": {
+      "sha": "5146af7349a5088bd02ce47aa1e40df882ba1cd6",
+      "reason": "unique or unverified history preserved"
+    },
+    "usb_serial_detector": {
+      "sha": "93752e402e3d50919394295f0c4d136df4e48171",
+      "reason": "unique or unverified history preserved"
+    },
+    "windows_build_rework": {
+      "sha": "abffe46d8bb6b3eeb175998ad511ad5f183b6a14",
+      "reason": "unique or unverified history preserved"
+    },
+    "winring0_rework": {
+      "sha": "9a9ccd4f2d8c004f28df1802eaa5cd5baf51cfed",
+      "reason": "unique or unverified history preserved"
+    },
+    "wix_fix_plugins": {
+      "sha": "3b4b08f5a2a346e540db56f2ecb0c903a76fe764",
+      "reason": "unique or unverified history preserved"
+    },
+    "wix_improvements": {
+      "sha": "e045d047d062d60bc05fa09bea148496e6ab327a",
+      "reason": "unique or unverified history preserved"
+    },
+    "wix_service_option": {
+      "sha": "dbdfd64c98730b60c9426b218cdc7459320ee8a1",
+      "reason": "unique or unverified history preserved"
+    },
+    "wraith_prism_brightness_merge": {
+      "sha": "b36b85bf091e38aad5637ca6ed9380b47a023341",
+      "reason": "unique or unverified history preserved"
+    },
+    "xpg_ssd_linux_devel": {
+      "sha": "5767a5765a278cfdc77575188fadd54fc54d5abc",
+      "reason": "unique or unverified history preserved"
+    },
+    "z_sync_reenable": {
+      "sha": "54939049f42287d0bd30ceaad4efb667ac4e5eec",
+      "reason": "unique or unverified history preserved"
+    },
+    "zone_resize_effects_only": {
+      "sha": "692cd448ab64565391797b4fb0d054a1927d9550",
+      "reason": "unique or unverified history preserved"
+    },
+    "zotac_rtx4070s_twin_edge": {
+      "sha": "9a6d49f095ea45bcc2473fb2a8bd87fa58812149",
+      "reason": "unique or unverified history preserved"
+    }
+  },
+  "total": 105
+}

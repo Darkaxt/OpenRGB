@@ -1,0 +1,40 @@
+{
+  "repository": "Darkaxt/OpenRGB-Ambient",
+  "origin": "https://github.com/Darkaxt/OpenRGB-Ambient.git",
+  "upstream": "https://github.com/krojew/OpenRGB-Ambient.git",
+  "protected": [
+    "codex/office-ambience",
+    "master"
+  ],
+  "remove": {
+    "2.2.0-dev": {
+      "sha": "26cbbe2a38f4d51fd665991201c3d97f85db4649",
+      "reason": "exact duplicate of canonical upstream branch"
+    },
+    "krojew-patch-1": {
+      "sha": "8b91c31a9c68eec818ec2e23962f1b909b960ccd",
+      "reason": "exact duplicate of canonical upstream branch"
+    }
+  },
+  "keep": {
+    "codex/office-ambience": {
+      "sha": "291cd3b6a3603255414e54a66d4592a1a08e924d",
+      "reason": "active/default/release/rollback ref"
+    },
+    "codex/upstream-maintenance-20261201": {
+      "sha": "73cd580bba6f7d67c5fb72d050a2c1f607614299",
+      "reason": "active/default/release/rollback ref"
+    },
+    "master": {
+      "sha": "778fdcbf8a9e20ccb41dbd7e597d361f294c69de",
+      "reason": "active/default/release/rollback ref"
+    }
+  },
+  "total": 5,
+  "applied": true,
+  "remaining": {
+    "codex/office-ambience": "291cd3b6a3603255414e54a66d4592a1a08e924d",
+    "codex/upstream-maintenance-20261201": "73cd580bba6f7d67c5fb72d050a2c1f607614299",
+    "master": "778fdcbf8a9e20ccb41dbd7e597d361f294c69de"
+  }
+}
