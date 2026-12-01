@@ -2011,6 +2011,15 @@ Wallpaper Engine restart or private-settings publication.
 65. ACTIVE — hosted native/plugin build, matching ABI/source proofs, affected
     GPU/layout/IPC/gamma/pause/lifecycle and wire/shutdown checks; package/source/
     privacy verification; reviewed branch inventory and safe duplicate retirement.
+    Validation found upstream's new private UpdateLEDs helper overrides the
+    inherited public virtual queue entry point, bypassing DeviceMutex/update
+    barriers and issuing simultaneous B1 starts. Rename the direct-send helper;
+    the existing real SDK/UDP test must again observe exactly one B1 per device
+    with preserved frames after the native idle boundary. The first test run also
+    exposed an incorrect new Python serial assertion (metadata.serial is the
+    actual SDK field); retain both failed runs as diagnostic history. Neither
+    candidate was activated or published. Rebuild the corrected native source
+    and repin/rebuild Ambient before package validation.
 66. NOT STARTED — normal 0.9.21 publication and independent delivered-asset checks,
     stable-path activation only with required live screen/wireless gates satisfied,
     preserved settings/quiet startup/single owner/rollback and scratch cleanup.

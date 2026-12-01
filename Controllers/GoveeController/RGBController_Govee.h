@@ -38,7 +38,9 @@ private:
     void        InitDeviceSpecificConfiguration();
     void        ApplyDeviceSpecificConfiguration();
     void        UpdateStatic(bool force);
-    void        UpdateLEDs();
+    // UpdateLEDs is the public virtual queue/barrier entry point. Do not
+    // override it with a helper that bypasses RGBController's synchronization.
+    void        UpdateDirectLEDs();
     void        UpdatePower(unsigned int brightness);
 
     GoveeController*                                    controller;

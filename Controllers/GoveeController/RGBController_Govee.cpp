@@ -552,7 +552,7 @@ void RGBController_Govee::UpdatePower(unsigned int brightness)
     }
 }
 
-void RGBController_Govee::UpdateLEDs()
+void RGBController_Govee::UpdateDirectLEDs()
 {
     last_update_time = std::chrono::steady_clock::now();
 
@@ -621,7 +621,7 @@ void RGBController_Govee::DeviceUpdateLEDs()
     }
     else
     {
-        UpdateLEDs();
+        UpdateDirectLEDs();
     }
 }
 
@@ -644,7 +644,7 @@ void RGBController_Govee::DeviceUpdateMode()
     else if(modes[active_mode].value == GOVEE_MODE_DIRECT)
     {
         direct_brightness_initialized = false;
-        UpdateLEDs();
+        UpdateDirectLEDs();
     }
 }
 
