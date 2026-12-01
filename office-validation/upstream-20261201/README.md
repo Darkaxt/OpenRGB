@@ -43,7 +43,19 @@ public update queue/barrier inherited. No tested failure was activated/published
 Corrected native CI [46627356443](https://github.com/Darkaxt/OpenRGB/actions/runs/46627356443)
 and matching Ambient CI
 [46627430366](https://github.com/Darkaxt/OpenRGB-Ambient/actions/runs/46627430366)
-are pending. The reused-build workflow now republishes its retrieved artifact;
+passed. The real SDK/UDP test preserves both 20-zone maps and MAC-free identities,
+observes one B1 enable per model, and retains exact 67-byte colour frames after
+the idle boundary (about 38 seconds). Nanoleaf's 48-zone HTTP/UDP fixture and
+native shutdown with absent, idle and disconnected SDK clients also passed.
+Ambient's matching production GPU, capture, screen pause, UI/layout/DPI, IPC,
+removal and lifecycle checks all passed against the corrected native pin.
+
+Reuse-path CI
+[46629709473](https://github.com/Darkaxt/OpenRGB/actions/runs/46629709473)
+passed the same wire/shutdown boundary while republishing that exact compiled
+native source. Its verification source is 83f27ba4d1d316df7c71be1518b570c219f207a0;
+only review documentation differs from the native compilation commit.
+The reused-build workflow now republishes its retrieved artifact;
 download_ci.py separately records compiled and verification source identities and
 rejects reuse across native source changes. The final package must pass the
 existing ABI/digest, privacy and reject-before-write checks before stage 65 closes.
