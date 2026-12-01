@@ -10,8 +10,9 @@ Specification: R62 and stages 64-66 in office-integration-specification.md.
 | OpenRGB-Ambient upstream master | 778fdcbf8a9e20ccb41dbd7e597d361f294c69de (unchanged) |
 | LightBulb prime | d0c56eb040503bcb847e8ea1dad7ca6db5a7f7d0 |
 
-Native merge source: 8045d0c3e2527c032d37209de2f6d856cc88b8b3.
-Ambient source: 73cd580bba6f7d67c5fb72d050a2c1f607614299; its hosted
+Initial native merge: 8045d0c3e2527c032d37209de2f6d856cc88b8b3.
+Corrected native source: 5d85944cdb1d1fa7d7b496506bd733b8e7586a7b.
+Ambient source: 138a18145afa290b69e334ddedc17cdc44d9bcb0; its hosted
 workflow pins that exact native source, including the office plugin API additions.
 The Govee rewrite preserves office MAC-free identities, H8048 left-first matrix
 and LED names, discrete B0 frames, LAN framing, stream recovery/diagnostics,
@@ -24,11 +25,28 @@ ordinary app resumes adjustments. Existing Qt persistence already satisfies the
 upstream #474 UI lifetime restoration. Scheduling/solar/gamma/hotkey sources did
 not change. See Ambient LIGHTBULB.md for the source/feature mapping.
 
-Plugin CI [46624249021](https://github.com/Darkaxt/OpenRGB-Ambient/actions/runs/46624249021)
+Initial plugin CI [46624249021](https://github.com/Darkaxt/OpenRGB-Ambient/actions/runs/46624249021)
 passed production GPU/capture, lifecycle (including the new pause regression),
 screen policy, layout, widget/window/DPI, IPC, device-removal and runtime checks.
 Native CI [46624233398](https://github.com/Darkaxt/OpenRGB/actions/runs/46624233398)
-is still running; native acceptance and package verification are pending.
+compiled the initial merge but rejected a test using Device.serial rather than
+the actual SDK Device.metadata.serial. The corrected test in reuse run
+[46626738084](https://github.com/Darkaxt/OpenRGB/actions/runs/46626738084)
+then exposed a real upstream synchronization regression: its private UpdateLEDs
+helper overrides the inherited public virtual RGBControllerInterface method.
+SDK colour writes consequently bypass the normal queued device/mutex barrier
+and enter Direct simultaneously with the queued mode change. Each device sent
+two B1 starts before its first B0; rejected-govee-stream.log preserves the
+synthetic-peer evidence. The helper is renamed UpdateDirectLEDs, leaving the
+public update queue/barrier inherited. No tested failure was activated/published.
+
+Corrected native CI [46627356443](https://github.com/Darkaxt/OpenRGB/actions/runs/46627356443)
+and matching Ambient CI
+[46627430366](https://github.com/Darkaxt/OpenRGB-Ambient/actions/runs/46627430366)
+are pending. The reused-build workflow now republishes its retrieved artifact;
+download_ci.py separately records compiled and verification source identities and
+rejects reuse across native source changes. The final package must pass the
+existing ABI/digest, privacy and reject-before-write checks before stage 65 closes.
 
 Branch helper inventories: branches.json and ambient-branches.json. All 105 native
 refs were preserved as protected, unique or unverified. Ambient's 2.2.0-dev

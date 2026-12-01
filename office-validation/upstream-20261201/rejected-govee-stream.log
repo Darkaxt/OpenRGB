@@ -1,0 +1,10 @@
+[100       ][Info   ][Govee] sku=H6609 zones=20 layout=0 direct=1
+[132       ][Info   ][Govee] sku=H8048 zones=20 layout=2 direct=1
+[2039      ][Info   ][Govee stream] sku=H6609 enable
+[2039      ][Info   ][Govee stream] sku=H6609 enable
+[2090      ][Info   ][Govee stream] sku=H6609 frames=1 zones=20 udp_failures=0 max_send_us=51 max_gap_ms=0 acknowledged=0
+[2091      ][Info   ][Govee stream] sku=H8048 enable
+[2092      ][Info   ][Govee stream] sku=H8048 enable
+[2142      ][Info   ][Govee stream] sku=H8048 frames=1 zones=20 udp_failures=0 max_send_us=13 max_gap_ms=0 acknowledged=0
+[40139     ][Info   ][Govee stream] sku=H6609 disable frames=3 udp_failures=0
+[40141     ][Info   ][Govee stream] sku=H8048 disable frames=3 udp_failures=0
