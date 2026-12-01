@@ -6,6 +6,7 @@ import argparse
 import hashlib
 import json
 import subprocess
+import zipfile
 from pathlib import Path
 
 
@@ -35,7 +36,21 @@ def main():
     actual = hashlib.sha256(args.output.read_bytes()).hexdigest()
     if artifact['digest'] != f'sha256:{actual}':
         raise RuntimeError('Downloaded archive does not match the published CI digest')
-    receipt = {'run': args.run, 'source': args.source_commit, 'artifact': artifact['name'],
+    compiled_source = args.source_commit
+    if args.repository == 'Darkaxt/OpenRGB':
+        with zipfile.ZipFile(args.output) as archive:
+            compiled_source = json.loads(archive.read('office-build.json').decode('utf-8-sig'))['source']
+        if compiled_source != args.source_commit:
+            # A supported artifact-run rechecks an unchanged binary with newer
+            # verification scripts. Never describe that binary as newly compiled.
+            repository = Path(__file__).resolve().parents[2]
+            subprocess.run(['git', '-C', str(repository), 'merge-base', '--is-ancestor', compiled_source, args.source_commit], check=True)
+            changed = subprocess.check_output(['git', '-C', str(repository), 'diff', '--name-only', compiled_source, args.source_commit], text=True).splitlines()
+            for name in changed:
+                if not (name.startswith(('scripts/office/', 'office-validation/')) or name in (
+                    'office-govee-specification.md', 'office-integration-specification.md', '.github/workflows/office-windows.yml')):
+                    raise RuntimeError(f'Native source differs from the reused compiled artifact: {name}')
+    receipt = {'run': args.run, 'source': compiled_source, 'verificationSource': args.source_commit, 'artifact': artifact['name'],
                'artifact_id': artifact['id'], 'sha256': actual, 'archive': str(args.output)}
     args.output.with_suffix('.receipt.json').write_text(json.dumps(receipt, indent=2), encoding='utf-8')
     print(json.dumps(receipt))

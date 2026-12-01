@@ -33,6 +33,7 @@ jobs:
         shell: pwsh
         run: ./scripts/office/Compile-Windows.ps1 -QtRoot '${{ steps.qt.outputs.qt-root-dir }}' -BuildRoot D:/office-build
       - name: Retrieve compiled trial package
+        id: retrieve
         if: inputs.artifact-run != ''
         shell: pwsh
         env:
@@ -46,7 +47,7 @@ jobs:
         shell: pwsh
         run: python -B scripts/office/check_sdk_shutdown.py --exe D:/office-build/release/OpenRGB.exe --source . --work D:/office-wire-check-shutdown
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: always() && steps.compile.outcome == 'success'
+        if: always() && (steps.compile.outcome == 'success' || steps.retrieve.outcome == 'success')
         with:
           name: OpenRGB-1.1-office.0.2.0-windows-x64
           path: D:/office-build/release
