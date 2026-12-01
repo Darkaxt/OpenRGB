@@ -1974,3 +1974,50 @@ Keep DPI/surface lifecycle synchronized and no work while hidden.
     49152-65535 and winnat restarted (no WSL distribution running). Result: the
     sign-in task returned 0, owner 34384 listening on 6742 and still running
     after 90 s.
+
+## Monthly upstream maintenance — 2026-12-01
+
+R62: Incorporate compatible upstream changes into isolated reviewable branches,
+preserving all previously delivered requirements, private state, stable executable
+path, original six saved device IDs/maps and optional Corsair support. Compare
+OpenRGB 8f3ee202f7abe171e26372cfdc53256593d03ff3 ->
+87b1f6923e2377d3b8b38a9d8ddb95cb1d7c6a12, Ambient
+778fdcbf8a9e20ccb41dbd7e597d361f294c69de (unchanged), and LightBulb
+f74285784be7bc191872c06b1b5e644eb209b98b ->
+d0c56eb040503bcb847e8ea1dad7ca6db5a7f7d0. Adapt shell/unknown-window pause
+retention from LightBulb without applying its .NET/Avalonia architecture to Qt.
+Retain persistent UI and quiet startup, gamma/HDR restoration, main-screen
+capture, night levels, independent pauses, streaming and removal/reconnect safety.
+Resolve the upstream Govee rewrite against office DreamView streaming, fixed
+H6609/H8048 identities and packet/mapping contracts; do not silently take either
+side wholesale. Record native/plugin ABI and all three incorporated pins.
+
+Use the reviewed branch helper to inventory duplicate/merged refs, preserving
+active/default/release/rollback or unverifiable histories. Do not delete changed
+refs. No desktop takeover, extra RGB/gamma writer, live lighting experiment,
+Wallpaper Engine restart or private-settings publication.
+
+64. COMPLETE — complete isolated native merge, LightBulb behavior adaptation and
+    prepared focused regressions/source reconciliation. All source, platform
+    guards, pins, tests and integration must be ready before hosted compilation.
+    Source reconciliation: Govee capability/status/configuration additions keep
+    office MAC-free identities, H8048 left-first matrix/names, discrete B0/NUL
+    framing, stream recovery/diagnostics and synchronized removal/keepalive.
+    Loopback peers now model sender IP and B2/devStatus; existing SDK wire checks
+    assert maps, serial stability and no blanking B1 keepalive. LightBulb's real
+    OfficeScreen decision path has shell/unknown/excluded/resume cases without
+    host focus or gamma changes. git diff --check and conflict-marker review pass.
+    No compiled/runtime acceptance is claimed by this source-readiness stage.
+65. ACTIVE — hosted native/plugin build, matching ABI/source proofs, affected
+    GPU/layout/IPC/gamma/pause/lifecycle and wire/shutdown checks; package/source/
+    privacy verification; reviewed branch inventory and safe duplicate retirement.
+66. NOT STARTED — normal 0.9.21 publication and independent delivered-asset checks,
+    stable-path activation only with required live screen/wireless gates satisfied,
+    preserved settings/quiet startup/single owner/rollback and scratch cleanup.
+
+External delivery condition observed before work: owner34384 at the stable path
+is resting on session-locked; H6609/H8048/Secretlab are all offline. Gamma is
+managed/valid with no error. Optional Logitech/Keychron are offline, Legion is
+online; their absence is not a gate. Finish independent source/build/package work
+without changing live state. Stage66 cannot pass until session access and all
+three wireless devices return; then resume the final verification/delivery path.

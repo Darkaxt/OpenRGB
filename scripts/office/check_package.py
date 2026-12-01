@@ -28,7 +28,9 @@ assert hashlib.sha256(a.native_archive.read_bytes()).hexdigest()==native['sha256
 with zipfile.ZipFile(a.native_archive) as n:
     assert members['OpenRGB.exe']==n.read('OpenRGB.exe')
 assert build['ambientSource']==a.ambient_source
-assert build['lightbulbUpstream']=='f74285784be7bc191872c06b1b5e644eb209b98b'
+assert build['lightbulbUpstream']=='d0c56eb040503bcb847e8ea1dad7ca6db5a7f7d0'
+assert build['openrgbUpstream']=='87b1f6923e2377d3b8b38a9d8ddb95cb1d7c6a12'
+assert build['ambientUpstream']=='778fdcbf8a9e20ccb41dbd7e597d361f294c69de'
 assert hashlib.sha256(members['office/lightbulb.ico']).hexdigest().upper()==build['lightbulbIconSha256']
 assert 'LICENSE-LightBulb-MIT.txt' in members and 'office/LIGHTBULB.md' in members
 assert 'office/AWAKE.md' in members and build['powerToysAwakeReference']=='ba946c9885d189dda9b40e2990c5cbf3b4835bbc'

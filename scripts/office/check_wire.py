@@ -98,9 +98,17 @@ def main():
                     return
                 msg = json.loads(data.rstrip(b'\0'))['msg']
                 if key.data is None and msg['cmd'] == 'scan':
-                    for ip, sku in peers.items():
-                        reply = json.dumps({'msg': {'cmd': 'scan', 'data': {'ip': ip, 'sku': sku}}}).encode()
-                        key.fileobj.sendto(reply, (sender[0], 4002))
+                    for peer, (ip, sku) in zip(sockets[1:], peers.items()):
+                        reply = json.dumps({'msg': {'cmd': 'scan', 'data': {'ip': ip, 'sku': sku, 'device': 'test-' + sku}}}).encode()
+                        # Upstream now verifies the sender IP, as real peers do.
+                        peer.sendto(reply, (sender[0], 4002))
+                elif key.data and msg['cmd'] in ('status', 'devStatus'):
+                    if msg['cmd'] == 'status':
+                        status = {'pt': base64.b64encode(bytes([0xBB, 0, 1, 0xB2, 0, 8])).decode()}
+                    else:
+                        status = {'onOff': 1, 'brightness': 100, 'color': {'r': 0, 'g': 0, 'b': 0}}
+                    reply = json.dumps({'msg': {'cmd': msg['cmd'], 'data': status}}).encode()
+                    key.fileobj.sendto(reply, sender)
                 elif key.data and msg['cmd'] == 'razer':
                     packet = base64.b64decode(msg['data']['pt'])
                     if packet[3] == 0xB1 and packet[4] == 1:
@@ -132,6 +140,7 @@ def main():
         (args.exe.parent / 'office' / 'detectors.json').write_text(json.dumps(actual, indent=2), encoding='utf-8')
         client = OpenRGBClient(protocol_version=3, name='Office wire acceptance')
         found = devices(client)
+        assert all(not device.serial for device in found.values()), 'Office saved identities acquired a new MAC serial'
         bars = found['H8048']
         assert bars.leds[0].name == 'Left Bar LED 1' and bars.leds[10].name == 'Right Bar LED 1'
         assert [row[0] for row in bars.zones[0].matrix_map] == list(range(10))

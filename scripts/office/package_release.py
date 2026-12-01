@@ -97,7 +97,9 @@ def main():
                  verificationRun=native_receipt['run'],nativeExecutableSha256=hashlib.sha256(members['OpenRGB.exe']).hexdigest().upper(),
                  applicationModel='unified',ambientSource=ambient_commit,ambientArchiveSha256=plugin_digest,
                  ambientVerificationRun=receipt['run'])
-    build['lightbulbUpstream']='f74285784be7bc191872c06b1b5e644eb209b98b'
+    build['lightbulbUpstream']='d0c56eb040503bcb847e8ea1dad7ca6db5a7f7d0'
+    build['openrgbUpstream']='87b1f6923e2377d3b8b38a9d8ddb95cb1d7c6a12'
+    build['ambientUpstream']='778fdcbf8a9e20ccb41dbd7e597d361f294c69de'
     build['powerToysAwakeReference']='ba946c9885d189dda9b40e2990c5cbf3b4835bbc'
     build['lightbulbIconSha256']=hashlib.sha256(members['office/lightbulb.ico']).hexdigest().upper()
     members['office-build.json'] = json.dumps(build, indent=2).encode()
