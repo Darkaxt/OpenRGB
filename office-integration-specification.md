@@ -2008,7 +2008,7 @@ Wallpaper Engine restart or private-settings publication.
     OfficeScreen decision path has shell/unknown/excluded/resume cases without
     host focus or gamma changes. git diff --check and conflict-marker review pass.
     No compiled/runtime acceptance is claimed by this source-readiness stage.
-65. ACTIVE — hosted native/plugin build, matching ABI/source proofs, affected
+65. COMPLETE — hosted native/plugin build, matching ABI/source proofs, affected
     GPU/layout/IPC/gamma/pause/lifecycle and wire/shutdown checks; package/source/
     privacy verification; reviewed branch inventory and safe duplicate retirement.
     Validation found upstream's new private UpdateLEDs helper overrides the
@@ -2020,7 +2020,19 @@ Wallpaper Engine restart or private-settings publication.
     actual SDK field); retain both failed runs as diagnostic history. Neither
     candidate was activated or published. Rebuild the corrected native source
     and repin/rebuild Ambient before package validation.
-66. NOT STARTED — normal 0.9.21 publication and independent delivered-asset checks,
+    Verified corrected native 5d85944cdb1d1fa7d7b496506bd733b8e7586a7b
+    (CI 46627356443; reuse-path verification 46629709473) and matching Ambient
+    138a18145afa290b69e334ddedc17cdc44d9bcb0 (CI 46627430366). Hosted GPU,
+    capture, layout/DPI/UI, IPC, screen policy/pause, device-removal and lifecycle
+    checks pass. Real native SDK against simulated Govee/Nanoleaf peers preserves
+    maps/identities/frames and one stream start; absent/idle/disconnected SDK
+    shutdown passes. Both artifact downloads match GitHub digests. Prepared
+    package d21f86685e64d6e276c4b5deef617c2bb4114bfd verifies all 176 members,
+    matching ABI/runtime/source hashes, private-state exclusion, rejection before
+    writes for corrupt plugin/runtime digests, and positive isolated extraction.
+    Branch review retained all native refs and retired only two unchanged exact
+    Ambient upstream duplicates. Evidence: office-validation/upstream-20261201.
+66. BLOCKED — normal 0.9.21 publication and independent delivered-asset checks,
     stable-path activation only with required live screen/wireless gates satisfied,
     preserved settings/quiet startup/single owner/rollback and scratch cleanup.
 
@@ -2030,3 +2042,24 @@ managed/valid with no error. Optional Logitech/Keychron are offline, Legion is
 online; their absence is not a gate. Finish independent source/build/package work
 without changing live state. Stage66 cannot pass until session access and all
 three wireless devices return; then resume the final verification/delivery path.
+
+Final observation: the screen is available again (original owner still PID34384,
+now wallpaper mode; no controller/screen error). H6609, H8048 and Secretlab remain
+offline; the user explicitly confirmed they are unavailable. This is the external
+blocker to final candidate hardware/gamma acceptance, activation, publication and
+delivered-asset verification. Optional Keychron absence is not a blocker. No active
+stage or required deferral remains apart from this parked delivery stage.
+
+Prepared, unactivated/unpublished package:
+D:/Tools/OpenRGB/packages/OpenRGB-1.1-office.0.9.21-windows-x64.zip
+SHA256 1f124238f9a1b38d0f3183c95d530d0dfbd2ab63b8fb237ecf987fdb93f75443.
+Keep this package and its sidecar for the pending delivery; production remains
+0.9.20. Resume stage66 when the three wireless lights return: verify their current
+availability and screen access, complete the single-owner candidate/hardware and
+gamma/pause/lifecycle acceptance without synthetic desktop/light experiments,
+then synchronize the maintained refs, publish one normal release and independently
+retrieve/check its assets, activate/verify the stable path with private settings,
+quiet startup and rollback preserved. Apply current transactional cleanup rules
+to any pre-existing activation staging/previous directories before using the
+activation helper; do not invoke its recursive cleanup branches on unreviewed
+output. Overall delivery is incomplete until all stage66 criteria pass.

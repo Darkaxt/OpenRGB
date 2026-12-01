@@ -57,8 +57,19 @@ native source. Its verification source is 83f27ba4d1d316df7c71be1518b570c219f207
 only review documentation differs from the native compilation commit.
 The reused-build workflow now republishes its retrieved artifact;
 download_ci.py separately records compiled and verification source identities and
-rejects reuse across native source changes. The final package must pass the
-existing ABI/digest, privacy and reject-before-write checks before stage 65 closes.
+rejects reuse across native source changes. The downloaded artifact digests and
+compiled/verification pins were independently checked by download_ci.py.
+
+Prepared package: D:/Tools/OpenRGB/packages/OpenRGB-1.1-office.0.9.21-windows-x64.zip
+(package source d21f86685e64d6e276c4b5deef617c2bb4114bfd).
+SHA256: 1f124238f9a1b38d0f3183c95d530d0dfbd2ab63b8fb237ecf987fdb93f75443.
+The sidecar and independent file hash match. Package verification passed native,
+plugin and Qt runtime hashes, matching ABI/source pins, all three upstream pins,
+private-state exclusion and corrupt-plugin/runtime rejection before any writes.
+The positive installer fixture read back all 176 members; it was never launched.
+Receipts: prepared-package.json, package-check.json, positive-install.json.
+Pipeline jobs used 256 MiB for downloads, 768 MiB for packaging/negative checks
+and 512 MiB for positive extraction, all with exit 0 and verified whole-tree exit.
 
 Branch helper inventories: branches.json and ambient-branches.json. All 105 native
 refs were preserved as protected, unique or unverified. Ambient's 2.2.0-dev
@@ -69,8 +80,23 @@ the three active/default refs were read back unchanged. Its native and Ambient
 paths ran through Pipeline with a 256 MiB limit and verified whole-tree exit.
 
 The original live owner remains PID 34384 at D:/Tools/OpenRGB/app/OpenRGB.exe,
-startUtcTicks 639315695241264288. Read-only IPC still reports session-locked,
-H6609/H8048/Secretlab offline, Legion online and optional peripherals offline.
-There is no controller/screen error; integrated gamma is managed and valid.
-Required final screen/wireless verification is unavailable. No desktop takeover,
+startUtcTicks 639315695241264288. Initially the session was locked; final read-only
+IPC reports wallpaper mode and no controller/screen error. The screen is available
+again. H6609/H8048/Secretlab remain offline, and the user confirmed they are
+unavailable. The optional Keychron remains offline; its absence is not a gate.
+Required final candidate hardware/gamma acceptance, publication, delivered-asset
+retrieval and stable-path activation remain BLOCKED (stage 66). Stage 65's hosted
+and package acceptance criteria are COMPLETE. Production remains 0.9.20; the
+prepared 0.9.21 ZIP is not a published or activated release. No desktop takeover,
 live settings edit, extra lighting/gamma owner or Wallpaper Engine restart occurred.
+
+Resume stage 66 when the wireless lights return. Preserve private state and the
+stable path, retain rollback releases, finish the required live acceptance, and
+publish exactly one normal release with independently retrieved/verified assets.
+Disposable CI archives, negative packages, extraction fixture, private snapshot
+and Pipeline scratch were removed using the installed transactional cleanup
+begin/register/review/inspect/ticket/apply flow. All three snapshots applied
+without exclusions or errors, including the superseded initial artifact. The
+exact E:/Temp/openrgb-maintenance-20261201 and D:/Temp/openrgb-maintenance-20261201
+roots no longer exist. The prepared release ZIP/sidecar and these sanitized
+provenance/verification records remain for the explicitly pending delivery.
