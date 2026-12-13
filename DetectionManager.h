@@ -347,6 +347,8 @@ private:
 
     std::atomic<bool>                           background_thread_running;
     std::atomic<bool>                           detection_in_progress;
+    std::atomic<bool>                           hotplug_active{false};
+    std::mutex                                  HotplugDetectionMutex;
 
     /*-----------------------------------------------------*\
     | Background Thread Functions                           |
@@ -377,7 +379,7 @@ private:
     /*-----------------------------------------------------*\
     | Functions to run detectors                            |
     \*-----------------------------------------------------*/
-    void RunHIDDetector(hid_device_info* current_hid_device, json& detector_settings);
+    bool RunHIDDetector(hid_device_info* current_hid_device, json& detector_settings);
     void RunHIDWrappedDetector(const hidapi_wrapper* wrapper, hid_device_info* current_hid_device, json& detector_settings);
 
     /*-----------------------------------------------------*\
@@ -401,6 +403,7 @@ private:
     \*-----------------------------------------------------*/
     static int HotplugCallbackFunction(hid_hotplug_callback_handle callback_handle, hid_device_info *device, hid_hotplug_event event, void *user_data);
     static int UnplugCallbackFunction(hid_hotplug_callback_handle callback_handle, hid_device_info *device, hid_hotplug_event event, void *user_data);
+    static void RetryHIDDetection(std::string path, unsigned short vendor_id, unsigned short product_id);
 
 #ifdef __linux__
 #ifdef __GLIBC__

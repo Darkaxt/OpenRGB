@@ -1974,3 +1974,24 @@ Keep DPI/surface lifecycle synchronized and no work while hidden.
     49152-65535 and winnat restarted (no WSL distribution running). Result: the
     sign-in task returned 0, owner 34384 listening on 6742 and still running
     after 90 s.
+67. IN PROGRESS — 0.9.22 Corsair K95 re-detection after reconnect. Report
+    (user, 2026-12-13): "the corsair keyboard is not lighting properly".
+    Evidence: native log OpenRGB_20261202_172106.log — the K95 (1b1c:1b2d)
+    was unplugged at tick 932534375 and its controller unregistered; all six
+    interfaces reconnected at 932622255-932622260 but no "Registering RGB
+    controller Corsair K95" followed (~10 s gap, matching ten unanswered
+    one-second firmware queries in CorsairPeripheralController, after which
+    the detector drops the device at debug log level only). The previous
+    reconnect at 900329013 registered after ~1 s. The hotplug callback ran the
+    detector once and never retried, so the keyboard stayed uncontrolled.
+    Decision: RunHIDDetector reports when a VID/PID-specific detector accepted
+    the interface but returned no controller; the hotplug callback then
+    schedules a detached retry at +5, +15 and +30 s that stops when the
+    interface is gone, a controller already owns its path, a full detection
+    is running, or hotplug stopped. Hotplug detection and retries are
+    serialized by HotplugDetectionMutex (hidapi requires callers to serialize
+    hid_enumerate/hid_open across threads). Retries log at info level. A
+    plugin-side full rescan was rejected (~34 s, disrupts all lights).
+    Numbering: stages 64-66 are used by the upstream maintenance branch
+    (codex/upstream-maintenance-20261201), which must take this change in
+    when it merges; 0.9.21 is that branch's prepared, unpublished package.

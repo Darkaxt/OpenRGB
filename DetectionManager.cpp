@@ -1512,8 +1512,16 @@ void DetectionManager::BackgroundHIDInit()
 /*---------------------------------------------------------*\
 | Functions to run detectors                                |
 \*---------------------------------------------------------*/
-void DetectionManager::RunHIDDetector(hid_device_info* current_hid_device, json& detector_settings)
+bool DetectionManager::RunHIDDetector(hid_device_info* current_hid_device, json& detector_settings)
 {
+    /*-----------------------------------------------------*\
+    | Set when a VID/PID-specific detector accepted this    |
+    | interface but returned no controller, e.g. a device   |
+    | that did not answer its init queries yet.             |
+    \*-----------------------------------------------------*/
+    bool specific_detector_empty = false;
+    bool registered_controller   = false;
+
     if(LogManager::get()->GetLogLevel() >= LL_DEBUG)
     {
         const char* manu_name = StringUtils::wchar_to_char(current_hid_device->manufacturer_string);
@@ -1620,12 +1628,20 @@ void DetectionManager::RunHIDDetector(hid_device_info* current_hid_device, json&
 
                     if(detected_controllers.size() > 0)
                     {
+                        registered_controller = true;
                         break;
+                    }
+
+                    if(!generic_detector)
+                    {
+                        specific_detector_empty = true;
                     }
                 }
             }
         }
     }
+
+    return(specific_detector_empty && !registered_controller);
 }
 
 void DetectionManager::RunHIDWrappedDetector(const hidapi_wrapper* wrapper, hid_device_info* current_hid_device, json& detector_settings)
@@ -2106,6 +2122,8 @@ void DetectionManager::UpdateDetectorSettings()
 \*---------------------------------------------------------*/
 void DetectionManager::StartHIDHotplug()
 {
+    hotplug_active = true;
+
     /*-----------------------------------------------------*\
     | One global callback per event and stack. DEVICE_LEFT  |
     | resolves controllers by detection_path at event time, |
@@ -2127,6 +2145,8 @@ void DetectionManager::StartHIDHotplug()
 
 void DetectionManager::StopHIDHotplug()
 {
+    hotplug_active = false;
+
     hid_hotplug_deregister_callback(hotplug_callback_handle);
     hid_hotplug_deregister_callback(unplug_callback_handle);
 
@@ -2157,11 +2177,116 @@ int DetectionManager::HotplugCallbackFunction(hid_hotplug_callback_handle /*call
 
         LOG_INFO("[%s] HID device connected: [%04x:%04x - %s]", DETECTIONMANAGER, device->vendor_id, device->product_id, device->path);
 
-        dm->RunHIDDetector(device, detector_settings);
-        dm->RunHIDWrappedDetector(&default_hidapi_wrapper, device, detector_settings);
+        bool retry;
+
+        {
+            std::lock_guard<std::mutex> guard(dm->HotplugDetectionMutex);
+
+            retry = dm->RunHIDDetector(device, detector_settings);
+            dm->RunHIDWrappedDetector(&default_hidapi_wrapper, device, detector_settings);
+        }
+
+        /*-------------------------------------------------*\
+        | A device whose detector matched but got no answer |
+        | (Corsair K95 after a KVM/laptop switch) would     |
+        | otherwise stay uncontrolled until the next full   |
+        | rescan. Retry it later, off the hotplug thread.   |
+        \*-------------------------------------------------*/
+        if(retry && device->path != nullptr)
+        {
+            LOG_INFO("[%s] Detector found no controller on [%04x:%04x - %s], scheduling retries", DETECTIONMANAGER, device->vendor_id, device->product_id, device->path);
+
+            std::thread(&DetectionManager::RetryHIDDetection, std::string(device->path), device->vendor_id, device->product_id).detach();
+        }
     }
 
     return 0;
+}
+
+void DetectionManager::RetryHIDDetection(std::string path, unsigned short vendor_id, unsigned short product_id)
+{
+    static const int retry_delays_s[] = { 5, 15, 30 };
+
+    DetectionManager* dm = DetectionManager::get();
+
+    for(std::size_t attempt = 0; attempt < (sizeof(retry_delays_s) / sizeof(retry_delays_s[0])); attempt++)
+    {
+        std::this_thread::sleep_for(std::chrono::seconds(retry_delays_s[attempt]));
+
+        if(!dm->hotplug_active.load())
+        {
+            return;
+        }
+
+        std::lock_guard<std::mutex> guard(dm->HotplugDetectionMutex);
+
+        /*-------------------------------------------------*\
+        | A full detection pass covers this device itself   |
+        \*-------------------------------------------------*/
+        if(dm->detection_in_progress.load())
+        {
+            LOG_INFO("[%s] Retry for [%04x:%04x - %s] left to the running detection", DETECTIONMANAGER, vendor_id, product_id, path.c_str());
+            return;
+        }
+
+        /*-------------------------------------------------*\
+        | Stop if a controller already owns this path       |
+        \*-------------------------------------------------*/
+        bool registered = false;
+
+        dm->RGBControllersMutex.lock();
+
+        for(RGBController* controller : dm->rgb_controllers)
+        {
+            if(controller->detection_path == path)
+            {
+                registered = true;
+                break;
+            }
+        }
+
+        dm->RGBControllersMutex.unlock();
+
+        if(registered)
+        {
+            return;
+        }
+
+        /*-------------------------------------------------*\
+        | Stop if the interface is gone; otherwise detect   |
+        | it again from a fresh enumeration entry           |
+        \*-------------------------------------------------*/
+        hid_device_info* devices = hid_enumerate(vendor_id, product_id);
+        hid_device_info* current = devices;
+
+        while(current != nullptr && (current->path == nullptr || path != current->path))
+        {
+            current = current->next;
+        }
+
+        if(current == nullptr)
+        {
+            hid_free_enumeration(devices);
+            LOG_INFO("[%s] Retry for [%04x:%04x - %s] stopped, device is gone", DETECTIONMANAGER, vendor_id, product_id, path.c_str());
+            return;
+        }
+
+        LOG_INFO("[%s] Retrying detection on [%04x:%04x - %s], attempt %d", DETECTIONMANAGER, vendor_id, product_id, path.c_str(), (int)attempt + 1);
+
+        json detector_settings = ResourceManager::get()->GetSettingsManager()->GetSettings("Detectors");
+
+        bool still_empty = dm->RunHIDDetector(current, detector_settings);
+
+        hid_free_enumeration(devices);
+
+        if(!still_empty)
+        {
+            LOG_INFO("[%s] Retry for [%04x:%04x - %s] finished", DETECTIONMANAGER, vendor_id, product_id, path.c_str());
+            return;
+        }
+    }
+
+    LOG_WARNING("[%s] Gave up on [%04x:%04x - %s] after retries", DETECTIONMANAGER, vendor_id, product_id, path.c_str());
 }
 
 int DetectionManager::UnplugCallbackFunction(hid_hotplug_callback_handle /*callback_handle*/, hid_device_info *device, hid_hotplug_event event, void * /*user_data*/)
