@@ -1974,7 +1974,7 @@ Keep DPI/surface lifecycle synchronized and no work while hidden.
     49152-65535 and winnat restarted (no WSL distribution running). Result: the
     sign-in task returned 0, owner 34384 listening on 6742 and still running
     after 90 s.
-67. IN PROGRESS — 0.9.22 Corsair K95 re-detection after reconnect. Report
+67. COMPLETE — 0.9.22 Corsair K95 re-detection after reconnect. Report
     (user, 2026-12-13): "the corsair keyboard is not lighting properly".
     Evidence: native log OpenRGB_20261202_172106.log — the K95 (1b1c:1b2d)
     was unplugged at tick 932534375 and its controller unregistered; all six
@@ -1995,3 +1995,9 @@ Keep DPI/surface lifecycle synchronized and no work while hidden.
     Numbering: stages 64-66 are used by the upstream maintenance branch
     (codex/upstream-maintenance-20261201), which must take this change in
     when it merges; 0.9.21 is that branch's prepared, unpublished package.
+    Acceptance: native and Ambient CI green; verified package; deployed;
+    owner still running after 90 s; K95 registered and online. Result:
+    acceptance met (native cdb65ed, CI 49141923093; Ambient d0f3412 with the
+    native pin moved to cdb65ed, CI 49143010330; owner 1828, task result 0).
+    Not verified: a live reconnect that misses the firmware queries has not
+    happened on this build. Delivery receipt: office-validation/delivery-0.9.22.md.
