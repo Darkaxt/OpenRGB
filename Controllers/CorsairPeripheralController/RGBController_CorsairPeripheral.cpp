@@ -11,7 +11,6 @@
 
 #include "RGBControllerKeyNames.h"
 #include "RGBController_CorsairPeripheral.h"
-#include "LogManager.h"
 
 //0xFFFFFFFF indicates an unused entry in matrix
 #define NA  0xFFFFFFFF
@@ -1078,10 +1077,22 @@ RGBController_CorsairPeripheral::RGBController_CorsairPeripheral(CorsairPeripher
 
 
     SetupZones();
+
+    keepalive_run       = true;
+    last_mode_refresh   = std::chrono::steady_clock::now();
+    keepalive_thread    = new std::thread(&RGBController_CorsairPeripheral::KeepaliveThread, this);
 }
 
 RGBController_CorsairPeripheral::~RGBController_CorsairPeripheral()
 {
+    {
+        std::lock_guard<std::mutex> lock(keepalive_mutex);
+        keepalive_run = false;
+    }
+    keepalive_cv.notify_all();
+    keepalive_thread->join();
+    delete keepalive_thread;
+
     Shutdown();
 
     delete controller;
@@ -1317,55 +1328,18 @@ void RGBController_CorsairPeripheral::SetupZones()
     SetupColors();
 }
 
-/*---------------------------------------------------------*\
-| The device drops back to its hardware effect (rainbow on  |
-| the K95) when its firmware resets without Windows seeing  |
-| an unplug, e.g. across sleep, and then ignores the colour |
-| packets. Software mode is only set at detection, so       |
-| re-send it after a pause in frames and every 30 s while   |
-| Direct is active.                                         |
-\*---------------------------------------------------------*/
-void RGBController_CorsairPeripheral::KeepSoftwareMode()
-{
-    if(modes[active_mode].value != CORSAIR_MODE_DIRECT_VALUE)
-    {
-        return;
-    }
-
-    std::chrono::steady_clock::time_point now = std::chrono::steady_clock::now();
-
-    bool paused = (now - last_frame) >= std::chrono::seconds(2);
-    bool due    = (now - last_mode_refresh) >= std::chrono::seconds(30);
-
-    last_frame = now;
-
-    if(paused || due)
-    {
-        if(paused)
-        {
-            LOG_INFO("[%s] Re-sending software mode after a pause in frames", name.c_str());
-        }
-
-        controller->SwitchMode(true);
-        last_mode_refresh = now;
-    }
-}
-
 void RGBController_CorsairPeripheral::DeviceUpdateLEDs()
 {
-    KeepSoftwareMode();
     controller->SetLEDs(colors);
 }
 
 void RGBController_CorsairPeripheral::DeviceUpdateZoneLEDs(int /*zone*/)
 {
-    KeepSoftwareMode();
     controller->SetLEDs(colors);
 }
 
 void RGBController_CorsairPeripheral::DeviceUpdateSingleLED(int /*led*/)
 {
-    KeepSoftwareMode();
     controller->SetLEDs(colors);
 }
 

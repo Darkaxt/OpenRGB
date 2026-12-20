@@ -2011,8 +2011,11 @@ Keep DPI/surface lifecycle synchronized and no work while hidden.
     its firmware had left software mode and ignored the colour packets. One
     SDK SETCUSTOMMODE to the K95 only (Direct -> SwitchMode(true), which re-sends
     the software-mode packets) restored ambient colours with no restart (user:
-    "fixed"). Software mode was only ever set at detection. Decision: while
-    Direct is active, RGBController_CorsairPeripheral re-sends SwitchMode(true)
-    before a frame when frames paused for 2 s or more (sleep, frozen process) and
-    every 30 s as a backstop for resets during continuous output; the pause case
-    logs at info level. Hardware modes are untouched.
+    "fixed"). Software mode was only ever set at detection, and the ambient
+    plugin writes a device only when its colours change (stage 18), so a
+    frame-driven check cannot recover a keyboard on a static picture. Decision:
+    RGBController_CorsairPeripheral runs a keepalive thread (Govee pattern,
+    AccessMutex shared + DeviceMutex) that, while Direct is active, re-sends
+    SwitchMode(true) and the current colours every 30 s, independent of frames.
+    No logging per refresh. Hardware modes are untouched. Audit round 1 (Ambilight
+    Auditor, Darkaxt/OpenRGB issues 1-2) replaced the first, frame-driven design.

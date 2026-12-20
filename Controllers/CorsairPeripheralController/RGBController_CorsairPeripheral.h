@@ -11,7 +11,11 @@
 
 #pragma once
 
+#include <atomic>
 #include <chrono>
+#include <condition_variable>
+#include <mutex>
+#include <thread>
 #include "RGBController.h"
 #include "CorsairPeripheralController.h"
 
@@ -33,9 +37,12 @@ public:
     void        DeviceUpdateMode();
 
 private:
-    void KeepSoftwareMode();
+    void KeepaliveThread();
 
     CorsairPeripheralController*            controller;
-    std::chrono::steady_clock::time_point   last_frame;
+    std::thread*                            keepalive_thread;
+    std::atomic<bool>                       keepalive_run;
+    std::mutex                              keepalive_mutex;
+    std::condition_variable                 keepalive_cv;
     std::chrono::steady_clock::time_point   last_mode_refresh;
 };
