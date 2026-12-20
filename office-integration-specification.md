@@ -2001,3 +2001,18 @@ Keep DPI/surface lifecycle synchronized and no work while hidden.
     native pin moved to cdb65ed, CI 49143010330; owner 1828, task result 0).
     Not verified: a live reconnect that misses the firmware queries has not
     happened on this build. Delivery receipt: office-validation/delivery-0.9.22.md.
+68. IN PROGRESS — 0.9.23 Corsair K95 keeps software mode. Report (user,
+    2026-12-21): "Not working", then "keyboard is in rainbow mode" (the K95).
+    Evidence: owner 29972 (started 2026-12-19 14:39) still had the K95
+    registered and was sending it ambient frames (snapshot: capture active,
+    15 fps, Corsair online); the native log has no K95 unplug or reconnect since
+    the start. The PC slept and woke on 2026-12-20 04:52:05-04:52:12 (Kernel-Power
+    42/107) without the K95 re-enumerating. Rainbow is the K95 hardware effect:
+    its firmware had left software mode and ignored the colour packets. One
+    SDK SETCUSTOMMODE to the K95 only (Direct -> SwitchMode(true), which re-sends
+    the software-mode packets) restored ambient colours with no restart (user:
+    "fixed"). Software mode was only ever set at detection. Decision: while
+    Direct is active, RGBController_CorsairPeripheral re-sends SwitchMode(true)
+    before a frame when frames paused for 2 s or more (sleep, frozen process) and
+    every 30 s as a backstop for resets during continuous output; the pause case
+    logs at info level. Hardware modes are untouched.

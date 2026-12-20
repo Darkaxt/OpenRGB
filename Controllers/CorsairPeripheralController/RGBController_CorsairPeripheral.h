@@ -11,6 +11,7 @@
 
 #pragma once
 
+#include <chrono>
 #include "RGBController.h"
 #include "CorsairPeripheralController.h"
 
@@ -32,5 +33,9 @@ public:
     void        DeviceUpdateMode();
 
 private:
-    CorsairPeripheralController* controller;
+    void KeepSoftwareMode();
+
+    CorsairPeripheralController*            controller;
+    std::chrono::steady_clock::time_point   last_frame;
+    std::chrono::steady_clock::time_point   last_mode_refresh;
 };
