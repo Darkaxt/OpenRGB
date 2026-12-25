@@ -2022,7 +2022,7 @@ Keep DPI/surface lifecycle synchronized and no work while hidden.
     Result: released and deployed 2026-12-25 (owner 22468, task result 0).
     Correction: the K95 did not register at that start, see stage 69. Audit round 2 deferred to 2026-12-26 (quota). Not verified: a
     reset recovering by itself. Receipt: office-validation/delivery-0.9.23.md.
-69. IN PROGRESS — 0.9.24 startup detection retry. At the 0.9.23 start
+69. COMPLETE — 0.9.24 startup detection retry. At the 0.9.23 start
     (2026-12-25 01:43:47) the K95 answered none of the ten firmware queries, the
     stage 67 retry was scheduled, and its first attempt (+5 s) ended with "left
     to the running detection". With HID hotplug the detection pass never probes
@@ -2033,4 +2033,7 @@ Keep DPI/surface lifecycle synchronized and no work while hidden.
     report, so retries alone do not recover that state; earlier starts and
     reconnects registered in 1-4 s. Acceptance: native and Ambient CI green;
     verified package; deployed; the native log shows the K95 registering and the
-    snapshot shows it online.
+    snapshot shows it online. Result: acceptance met 2026-12-25 (owner 71512,
+    task result 0, K95 registered in 4 s and online). The changed retry path did
+    not run on that start. Audit deferred to 2026-12-26 (quota). Receipt:
+    office-validation/delivery-0.9.24.md.
