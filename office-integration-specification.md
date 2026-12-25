@@ -2001,7 +2001,7 @@ Keep DPI/surface lifecycle synchronized and no work while hidden.
     native pin moved to cdb65ed, CI 49143010330; owner 1828, task result 0).
     Not verified: a live reconnect that misses the firmware queries has not
     happened on this build. Delivery receipt: office-validation/delivery-0.9.22.md.
-68. IN PROGRESS — 0.9.23 Corsair K95 keeps software mode. Report (user,
+68. COMPLETE — 0.9.23 Corsair K95 keeps software mode. Report (user,
     2026-12-21): "Not working", then "keyboard is in rainbow mode" (the K95).
     Evidence: owner 29972 (started 2026-12-19 14:39) still had the K95
     registered and was sending it ambient frames (snapshot: capture active,
@@ -2019,3 +2019,6 @@ Keep DPI/surface lifecycle synchronized and no work while hidden.
     SwitchMode(true) and the current colours every 30 s, independent of frames.
     No logging per refresh. Hardware modes are untouched. Audit round 1 (Ambilight
     Auditor, Darkaxt/OpenRGB issues 1-2) replaced the first, frame-driven design.
+    Result: released and deployed 2026-12-25 (owner 22468, task result 0, K95
+    registered). Audit round 2 deferred to 2026-12-26 (quota). Not verified: a
+    reset recovering by itself. Receipt: office-validation/delivery-0.9.23.md.
