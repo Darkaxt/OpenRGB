@@ -26,7 +26,8 @@ The Corsair K95 returns to ambient colours by itself after it drops to its hardw
 
 ## Checks
 
-- Owner 29972 stopped gracefully; owner 22468 started, task result 0, state ready. K95 registered.
+- Owner 29972 stopped gracefully; owner 22468 started, task result 0, state ready.
+- Correction (2026-12-25): this record first said the K95 registered. It did not. It gave no firmware answer at the 01:43 start and its retry ended early, so it was not controlled on this build (spec stage 69).
 - Laptop keyboard report "all blue": a read-only HID GET showed it displaying Ambilight's colours at about a third of their level. Its saved map covers the middle half of the screen at full height, and the top of the wallpaper is blue sky. Not a fault of the driver; no change made.
 
 ## Not verified

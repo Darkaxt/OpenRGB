@@ -2019,6 +2019,18 @@ Keep DPI/surface lifecycle synchronized and no work while hidden.
     SwitchMode(true) and the current colours every 30 s, independent of frames.
     No logging per refresh. Hardware modes are untouched. Audit round 1 (Ambilight
     Auditor, Darkaxt/OpenRGB issues 1-2) replaced the first, frame-driven design.
-    Result: released and deployed 2026-12-25 (owner 22468, task result 0, K95
-    registered). Audit round 2 deferred to 2026-12-26 (quota). Not verified: a
+    Result: released and deployed 2026-12-25 (owner 22468, task result 0).
+    Correction: the K95 did not register at that start, see stage 69. Audit round 2 deferred to 2026-12-26 (quota). Not verified: a
     reset recovering by itself. Receipt: office-validation/delivery-0.9.23.md.
+69. IN PROGRESS — 0.9.24 startup detection retry. At the 0.9.23 start
+    (2026-12-25 01:43:47) the K95 answered none of the ten firmware queries, the
+    stage 67 retry was scheduled, and its first attempt (+5 s) ended with "left
+    to the running detection". With HID hotplug the detection pass never probes
+    the device again, so the K95 stayed uncontrolled. Decision: RetryHIDDetection
+    waits for the running pass to finish and then makes its attempt; attempts at
+    60, 120 and 300 s are added after 5, 15 and 30 s. Open: the K95 also gave no
+    answer to the same query about ten minutes later, by read and by feature
+    report, so retries alone do not recover that state; earlier starts and
+    reconnects registered in 1-4 s. Acceptance: native and Ambient CI green;
+    verified package; deployed; the native log shows the K95 registering and the
+    snapshot shows it online.

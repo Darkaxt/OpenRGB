@@ -2205,7 +2205,7 @@ int DetectionManager::HotplugCallbackFunction(hid_hotplug_callback_handle /*call
 
 void DetectionManager::RetryHIDDetection(std::string path, unsigned short vendor_id, unsigned short product_id)
 {
-    static const int retry_delays_s[] = { 5, 15, 30 };
+    static const int retry_delays_s[] = { 5, 15, 30, 60, 120, 300 };
 
     DetectionManager* dm = DetectionManager::get();
 
@@ -2218,15 +2218,24 @@ void DetectionManager::RetryHIDDetection(std::string path, unsigned short vendor
             return;
         }
 
-        std::lock_guard<std::mutex> guard(dm->HotplugDetectionMutex);
+        std::unique_lock<std::mutex> guard(dm->HotplugDetectionMutex);
 
         /*-------------------------------------------------*\
-        | A full detection pass covers this device itself   |
+        | Wait out a running detection pass.  With HID      |
+        | hotplug the pass does not probe this device       |
+        | again, so leaving it to the pass would lose it.   |
         \*-------------------------------------------------*/
-        if(dm->detection_in_progress.load())
+        while(dm->detection_in_progress.load())
         {
-            LOG_INFO("[%s] Retry for [%04x:%04x - %s] left to the running detection", DETECTIONMANAGER, vendor_id, product_id, path.c_str());
-            return;
+            guard.unlock();
+            std::this_thread::sleep_for(std::chrono::seconds(1));
+
+            if(!dm->hotplug_active.load())
+            {
+                return;
+            }
+
+            guard.lock();
         }
 
         /*-------------------------------------------------*\
