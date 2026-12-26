@@ -17,6 +17,7 @@
 #include <cstdint>
 #include <cstdio>
 #include <functional>
+#include <map>
 #include <mutex>
 #include <string>
 #include <thread>
@@ -347,8 +348,17 @@ private:
 
     std::atomic<bool>                           background_thread_running;
     std::atomic<bool>                           detection_in_progress;
-    std::atomic<bool>                           hotplug_active{false};
+
+    /*-----------------------------------------------------*\
+    | HotplugDetectionMutex serializes hotplug probes with  |
+    | the removal of unplugged controllers. hid_retries has |
+    | the retry each silent path may still have; unplugging |
+    | the device or stopping hotplug withdraws it.          |
+    \*-----------------------------------------------------*/
     std::mutex                                  HotplugDetectionMutex;
+    std::mutex                                  HIDRetryMutex;
+    std::map<std::string, unsigned int>         hid_retries;
+    unsigned int                                hid_retry_next_id = 0;
 
     /*-----------------------------------------------------*\
     | Background Thread Functions                           |
@@ -403,7 +413,8 @@ private:
     \*-----------------------------------------------------*/
     static int HotplugCallbackFunction(hid_hotplug_callback_handle callback_handle, hid_device_info *device, hid_hotplug_event event, void *user_data);
     static int UnplugCallbackFunction(hid_hotplug_callback_handle callback_handle, hid_device_info *device, hid_hotplug_event event, void *user_data);
-    static void RetryHIDDetection(std::string path, unsigned short vendor_id, unsigned short product_id);
+    static void RetryHIDDetection(std::string path, unsigned short vendor_id, unsigned short product_id, unsigned int retry_id);
+    bool HIDRetryAllowed(const std::string& path, unsigned int retry_id);
 
 #ifdef __linux__
 #ifdef __GLIBC__

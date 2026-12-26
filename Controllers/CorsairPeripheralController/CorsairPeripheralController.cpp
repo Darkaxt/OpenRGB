@@ -75,18 +75,11 @@ CorsairPeripheralController::CorsairPeripheralController(hid_device* dev_handle,
     ReadFirmwareInfo();
 
     /*-----------------------------------------------------*\
-    | K55 and K95 Platinum require additional steps         |
+    | A device that never answered is not known to be ours  |
     \*-----------------------------------------------------*/
-    if (logical_layout == CORSAIR_TYPE_K55 || logical_layout == CORSAIR_TYPE_K95_PLAT || logical_layout == CORSAIR_TYPE_K70_MK2 || logical_layout == CORSAIR_TYPE_K68)
+    if(type != DEVICE_TYPE_UNKNOWN)
     {
-        SpecialFunctionControl();
-    }
-
-    LightingControl();
-
-    if (logical_layout == CORSAIR_TYPE_K55 || logical_layout == CORSAIR_TYPE_K95_PLAT || logical_layout == CORSAIR_TYPE_K70_MK2 || logical_layout == CORSAIR_TYPE_K68)
-    {
-        SetupK55AndK95LightingControl();
+        SwitchMode(true);
     }
 }
 
@@ -337,14 +330,25 @@ void CorsairPeripheralController::SwitchMode(bool software)
 {
     if(software)
     {
-        if (logical_layout == CORSAIR_TYPE_K55 || logical_layout == CORSAIR_TYPE_K95_PLAT || logical_layout == CORSAIR_TYPE_K70_MK2 || logical_layout == CORSAIR_TYPE_K68)
+        /*-------------------------------------------------*\
+        | K55, K68, K70 MK.2 and K95 Platinum require       |
+        | additional steps; other keyboards take only the   |
+        | lighting control packet                           |
+        \*-------------------------------------------------*/
+        bool extra_keyboard_setup = (type == DEVICE_TYPE_KEYBOARD)
+                                 && (logical_layout == CORSAIR_TYPE_K55
+                                  || logical_layout == CORSAIR_TYPE_K95_PLAT
+                                  || logical_layout == CORSAIR_TYPE_K70_MK2
+                                  || logical_layout == CORSAIR_TYPE_K68);
+
+        if(type != DEVICE_TYPE_KEYBOARD || extra_keyboard_setup)
         {
             SpecialFunctionControl();
         }
 
         LightingControl();
 
-        if (logical_layout == CORSAIR_TYPE_K55 || logical_layout == CORSAIR_TYPE_K95_PLAT || logical_layout == CORSAIR_TYPE_K70_MK2 || logical_layout == CORSAIR_TYPE_K68)
+        if(extra_keyboard_setup)
         {
             SetupK55AndK95LightingControl();
         }
@@ -683,7 +687,6 @@ void CorsairPeripheralController::ReadFirmwareInfo()
 
         case 0xC1:
             type = DEVICE_TYPE_MOUSE;
-            SpecialFunctionControl();
             break;
 
         case 0xC2:
@@ -694,12 +697,10 @@ void CorsairPeripheralController::ReadFirmwareInfo()
                 {
                     case 0x0A34:
                         type = DEVICE_TYPE_HEADSET_STAND;
-                        SpecialFunctionControl();
                         break;
 
                     default:
                         type = DEVICE_TYPE_MOUSEMAT;
-                        SpecialFunctionControl();
                         break;
                 }
             }

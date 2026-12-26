@@ -131,9 +131,9 @@ private:
     std::string             firmware_version;
     std::string             location;
     std::string             name;
-    device_type             type;
-    int                     physical_layout;   //ANSI, ISO, etc.
-    int                     logical_layout;    //Normal, K95 or K95 Platinum
+    device_type             type            = DEVICE_TYPE_UNKNOWN;
+    int                     physical_layout = CORSAIR_LAYOUT_ANSI;  //ANSI, ISO, etc.
+    int                     logical_layout  = CORSAIR_TYPE_NORMAL;  //Normal, K95 or K95 Platinum
 
     void    LightingControl();
     void    SetupK55AndK95LightingControl();

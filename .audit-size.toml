@@ -1,0 +1,2 @@
+# Upstream data tables, never split here
+exclude = ["Controllers/RazerController/RazerDevices.cpp", "pci_ids/pci_ids.h"]

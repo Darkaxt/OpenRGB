@@ -2122,8 +2122,6 @@ void DetectionManager::UpdateDetectorSettings()
 \*---------------------------------------------------------*/
 void DetectionManager::StartHIDHotplug()
 {
-    hotplug_active = true;
-
     /*-----------------------------------------------------*\
     | One global callback per event and stack. DEVICE_LEFT  |
     | resolves controllers by detection_path at event time, |
@@ -2145,8 +2143,6 @@ void DetectionManager::StartHIDHotplug()
 
 void DetectionManager::StopHIDHotplug()
 {
-    hotplug_active = false;
-
     hid_hotplug_deregister_callback(hotplug_callback_handle);
     hid_hotplug_deregister_callback(unplug_callback_handle);
 
@@ -2159,6 +2155,17 @@ void DetectionManager::StopHIDHotplug()
     }
 #endif
 #endif
+
+    /*-----------------------------------------------------*\
+    | Withdraw all retries, then wait out a running probe:  |
+    | nothing registers after this. Callbacks take the      |
+    | mutex, so it must not be held while deregistering.    |
+    \*-----------------------------------------------------*/
+    HIDRetryMutex.lock();
+    hid_retries.clear();
+    HIDRetryMutex.unlock();
+
+    std::lock_guard<std::mutex> probe_guard(HotplugDetectionMutex);
 }
 
 /*---------------------------------------------------------*\
@@ -2196,27 +2203,40 @@ int DetectionManager::HotplugCallbackFunction(hid_hotplug_callback_handle /*call
         {
             LOG_INFO("[%s] Detector found no controller on [%04x:%04x - %s], scheduling retries", DETECTIONMANAGER, device->vendor_id, device->product_id, device->path);
 
-            std::thread(&DetectionManager::RetryHIDDetection, std::string(device->path), device->vendor_id, device->product_id).detach();
+            dm->HIDRetryMutex.lock();
+            unsigned int retry_id = ++dm->hid_retry_next_id;
+            dm->hid_retries[device->path] = retry_id;
+            dm->HIDRetryMutex.unlock();
+
+            std::thread(&DetectionManager::RetryHIDDetection, std::string(device->path), device->vendor_id, device->product_id, retry_id).detach();
         }
     }
 
     return 0;
 }
 
-void DetectionManager::RetryHIDDetection(std::string path, unsigned short vendor_id, unsigned short product_id)
+bool DetectionManager::HIDRetryAllowed(const std::string& path, unsigned int retry_id)
 {
-    static const int retry_delays_s[] = { 5, 15, 30, 60, 120, 300 };
+    std::lock_guard<std::mutex> guard(HIDRetryMutex);
 
+    std::map<std::string, unsigned int>::iterator retry = hid_retries.find(path);
+
+    return(retry != hid_retries.end() && retry->second == retry_id);
+}
+
+void DetectionManager::RetryHIDDetection(std::string path, unsigned short vendor_id, unsigned short product_id, unsigned int retry_id)
+{
+    /*-----------------------------------------------------*\
+    | Seconds after the silent probe, not after each other  |
+    \*-----------------------------------------------------*/
+    static const int retry_times_s[] = { 5, 15, 30, 60, 120, 300 };
+
+    std::chrono::steady_clock::time_point start = std::chrono::steady_clock::now();
     DetectionManager* dm = DetectionManager::get();
 
-    for(std::size_t attempt = 0; attempt < (sizeof(retry_delays_s) / sizeof(retry_delays_s[0])); attempt++)
+    for(std::size_t attempt = 0; attempt < (sizeof(retry_times_s) / sizeof(retry_times_s[0])); attempt++)
     {
-        std::this_thread::sleep_for(std::chrono::seconds(retry_delays_s[attempt]));
-
-        if(!dm->hotplug_active.load())
-        {
-            return;
-        }
+        std::this_thread::sleep_until(start + std::chrono::seconds(retry_times_s[attempt]));
 
         std::unique_lock<std::mutex> guard(dm->HotplugDetectionMutex);
 
@@ -2229,13 +2249,15 @@ void DetectionManager::RetryHIDDetection(std::string path, unsigned short vendor
         {
             guard.unlock();
             std::this_thread::sleep_for(std::chrono::seconds(1));
-
-            if(!dm->hotplug_active.load())
-            {
-                return;
-            }
-
             guard.lock();
+        }
+
+        /*-------------------------------------------------*\
+        | Whoever withdraws a retry takes this lock next    |
+        \*-------------------------------------------------*/
+        if(!dm->HIDRetryAllowed(path, retry_id))
+        {
+            return;
         }
 
         /*-------------------------------------------------*\
@@ -2307,6 +2329,17 @@ int DetectionManager::UnplugCallbackFunction(hid_hotplug_callback_handle /*callb
         LOG_INFO("[%s] HID device disconnected: [%04x:%04x - %s]", DETECTIONMANAGER, device->vendor_id, device->product_id, device->path);
 
         std::string path = std::string(device->path);
+
+        /*-------------------------------------------------*\
+        | Withdraw the retry and wait out a running probe:  |
+        | what it registered is removed below, and          |
+        | hid_close does not overlap its hidapi calls       |
+        \*-------------------------------------------------*/
+        dm->HIDRetryMutex.lock();
+        dm->hid_retries.erase(path);
+        dm->HIDRetryMutex.unlock();
+
+        std::lock_guard<std::mutex> probe_guard(dm->HotplugDetectionMutex);
 
         /*-------------------------------------------------*\
         | Resolve controllers on this node now; no pointer  |

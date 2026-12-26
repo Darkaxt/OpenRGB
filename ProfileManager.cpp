@@ -9,6 +9,7 @@
 |   SPDX-License-Identifier: GPL-2.0-or-later               |
 \*---------------------------------------------------------*/
 
+#include <algorithm>
 #include <fstream>
 #include <iostream>
 #include <cstring>
@@ -1442,49 +1443,75 @@ bool ProfileManager::LoadControllerFromListWithOptions
             if(load_state)
             {
                 /*-----------------------------------------*\
-                | If mode list matches, load all modes      |
+                | Compare the modes first: the getters take |
+                | the lock that the writes below hold       |
                 \*-----------------------------------------*/
-                if(profile_controller->modes.size() == load_controller->modes.size())
+                bool                load_modes  = (profile_controller->modes.size() == load_controller->modes.size());
+                bool                load_colors = (profile_controller->colors.size() == load_controller->colors.size());
+                std::vector<bool>   mode_matches(profile_controller->modes.size(), false);
+
+                if(load_modes)
                 {
                     for(unsigned int mode_index = 0; mode_index < (unsigned int)profile_controller->modes.size(); mode_index++)
                     {
-                        if((profile_controller->GetModeName(mode_index)            == load_controller->GetModeName(mode_index)         )
+                        mode_matches[mode_index] =
+                           ((profile_controller->GetModeName(mode_index)            == load_controller->GetModeName(mode_index)         )
                          &&(profile_controller->GetModeFlags(mode_index)           == load_controller->GetModeFlags(mode_index)        )
                          &&(profile_controller->GetModeSpeedMin(mode_index)        == load_controller->GetModeSpeedMin(mode_index)     )
                          &&(profile_controller->GetModeSpeedMax(mode_index)        == load_controller->GetModeSpeedMax(mode_index)     )
                          &&(profile_controller->GetModeBrightnessMin(mode_index)   == load_controller->GetModeBrightnessMin(mode_index))
                          &&(profile_controller->GetModeBrightnessMax(mode_index)   == load_controller->GetModeBrightnessMax(mode_index))
                          &&(profile_controller->GetModeColorsMin(mode_index)       == load_controller->GetModeColorsMin(mode_index)    )
-                         &&(profile_controller->GetModeColorsMax(mode_index)       == load_controller->GetModeColorsMax(mode_index)    ))
+                         &&(profile_controller->GetModeColorsMax(mode_index)       == load_controller->GetModeColorsMax(mode_index)    ));
+                    }
+                }
+
+                /*-----------------------------------------*\
+                | If mode and color lists match, load them  |
+                | in one step, so that a device thread      |
+                | cannot send half of a profile             |
+                \*-----------------------------------------*/
+                load_controller->AccessMutex.lock();
+
+                if(load_modes)
+                {
+                    for(unsigned int mode_index = 0; mode_index < (unsigned int)mode_matches.size(); mode_index++)
+                    {
+                        if(mode_matches[mode_index])
                         {
                             load_controller->modes[mode_index].speed            = profile_controller->modes[mode_index].speed;
                             load_controller->modes[mode_index].brightness       = profile_controller->modes[mode_index].brightness;
                             load_controller->modes[mode_index].direction        = profile_controller->modes[mode_index].direction;
                             load_controller->modes[mode_index].color_mode       = profile_controller->modes[mode_index].color_mode;
 
-                            load_controller->modes[mode_index].colors.resize(profile_controller->modes[mode_index].colors.size());
-
-                            for(unsigned int mode_color_index = 0; mode_color_index < profile_controller->GetModeColorsCount(mode_index); mode_color_index++)
-                            {
-                                load_controller->modes[mode_index].colors[mode_color_index] = profile_controller->modes[mode_index].colors[mode_color_index];
-                            }
+                            load_controller->modes[mode_index].colors           = profile_controller->modes[mode_index].colors;
                         }
                     }
 
-                    load_controller->active_mode = profile_controller->active_mode;
+                    if(profile_controller->active_mode >= 0 && profile_controller->active_mode < (int)load_controller->modes.size())
+                    {
+                        load_controller->active_mode = profile_controller->active_mode;
+                    }
+                }
+
+                if(load_colors)
+                {
+                    /*-------------------------------------*\
+                    | Element by element: zones point into  |
+                    | this buffer                           |
+                    \*-------------------------------------*/
+                    std::copy(profile_controller->colors.begin(), profile_controller->colors.end(), load_controller->colors.begin());
+                }
+
+                load_controller->AccessMutex.unlock();
+
+                if(load_modes)
+                {
                     load_controller->UpdateMode();
                 }
 
-                /*-----------------------------------------*\
-                | If color list matches, load all colors    |
-                \*-----------------------------------------*/
-                if(profile_controller->colors.size() == load_controller->colors.size())
+                if(load_colors)
                 {
-                    for(unsigned int color_index = 0; color_index < (unsigned int)profile_controller->colors.size(); color_index++)
-                    {
-                        load_controller->colors[color_index] = profile_controller->colors[color_index];
-                    }
-
                     load_controller->UpdateLEDs();
                 }
 
@@ -1513,17 +1540,16 @@ bool ProfileManager::LoadControllerFromListWithOptions
                                  &&(profile_controller->GetZoneModeColorsMin(zone_idx, mode_index)     == load_controller->GetZoneModeColorsMin(zone_idx, mode_index)    )
                                  &&(profile_controller->GetZoneModeColorsMax(zone_idx, mode_index)     == load_controller->GetZoneModeColorsMax(zone_idx, mode_index)    ))
                                 {
+                                    load_controller->AccessMutex.lock();
+
                                     load_controller->zones[zone_idx].modes[mode_index].speed        = profile_controller->zones[zone_idx].modes[mode_index].speed;
                                     load_controller->zones[zone_idx].modes[mode_index].brightness   = profile_controller->zones[zone_idx].modes[mode_index].brightness;
                                     load_controller->zones[zone_idx].modes[mode_index].direction    = profile_controller->zones[zone_idx].modes[mode_index].direction;
                                     load_controller->zones[zone_idx].modes[mode_index].color_mode   = profile_controller->zones[zone_idx].modes[mode_index].color_mode;
 
-                                    load_controller->zones[zone_idx].modes[mode_index].colors.resize(profile_controller->zones[zone_idx].modes[mode_index].colors.size());
+                                    load_controller->zones[zone_idx].modes[mode_index].colors       = profile_controller->zones[zone_idx].modes[mode_index].colors;
 
-                                    for(unsigned int mode_color_index = 0; mode_color_index < profile_controller->GetZoneModeColorsCount(zone_idx, mode_index); mode_color_index++)
-                                    {
-                                        load_controller->zones[zone_idx].modes[mode_index].colors[mode_color_index] = profile_controller->zones[zone_idx].modes[mode_index].colors[mode_color_index];
-                                    }
+                                    load_controller->AccessMutex.unlock();
                                 }
                             }
 
