@@ -1447,7 +1447,6 @@ bool ProfileManager::LoadControllerFromListWithOptions
                 | the lock that the writes below hold       |
                 \*-----------------------------------------*/
                 bool                load_modes  = (profile_controller->modes.size() == load_controller->modes.size());
-                bool                load_colors = (profile_controller->colors.size() == load_controller->colors.size());
                 std::vector<bool>   mode_matches(profile_controller->modes.size(), false);
 
                 if(load_modes)
@@ -1469,9 +1468,13 @@ bool ProfileManager::LoadControllerFromListWithOptions
                 /*-----------------------------------------*\
                 | If mode and color lists match, load them  |
                 | in one step, so that a device thread      |
-                | cannot send half of a profile             |
+                | cannot send half of a profile. Another    |
+                | thread can resize until the lock is held. |
                 \*-----------------------------------------*/
                 load_controller->AccessMutex.lock();
+
+                bool load_colors    = (profile_controller->colors.size() == load_controller->colors.size());
+                load_modes          = load_modes && (mode_matches.size() == load_controller->modes.size());
 
                 if(load_modes)
                 {
@@ -1541,6 +1544,12 @@ bool ProfileManager::LoadControllerFromListWithOptions
                                  &&(profile_controller->GetZoneModeColorsMax(zone_idx, mode_index)     == load_controller->GetZoneModeColorsMax(zone_idx, mode_index)    ))
                                 {
                                     load_controller->AccessMutex.lock();
+
+                                    if(zone_idx >= load_controller->zones.size() || mode_index >= load_controller->zones[zone_idx].modes.size())
+                                    {
+                                        load_controller->AccessMutex.unlock();
+                                        break;
+                                    }
 
                                     load_controller->zones[zone_idx].modes[mode_index].speed        = profile_controller->zones[zone_idx].modes[mode_index].speed;
                                     load_controller->zones[zone_idx].modes[mode_index].brightness   = profile_controller->zones[zone_idx].modes[mode_index].brightness;

@@ -6,7 +6,7 @@ Continue autonomously through that endpoint. No desktop UI takeover. Existing
 Govee v1.1-office.0.1.0 remains the verified rollback baseline, not overall completion.
 
 Completed stages, with their decisions and evidence, are in
-`office-validation/completed-stages.md`. This file keeps the requirements and what is open.
+`office-validation/completed-stages.md` and `completed-stages-2.md`. This file keeps the requirements and what is open.
 
 ## Requirements
 
@@ -756,5 +756,5 @@ Keep DPI/surface lifecycle synchronized and no work while hidden.
   so that a refresh cannot send half of a profile.
 
 70. 0.9.25: K2, K4 and K5, and the attempt times of K1 (audit of 0.9.23 and 0.9.24,
-    issues 3-11). Acceptance: native and Ambient CI green; audit AUTHORIZE; verified
+    issues 3-12). Acceptance: native and Ambient CI green; audit AUTHORIZE; verified
     package; deployed with one restart; the connected lights online.

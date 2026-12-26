@@ -304,8 +304,7 @@ private:
     | HID Hotplug handles                                   |
     \*-----------------------------------------------------*/
 #if(HID_HOTPLUG_ENABLED)
-    hid_hotplug_callback_handle                 hotplug_callback_handle;
-    hid_hotplug_callback_handle                 unplug_callback_handle;
+    hid_hotplug_callback_handle                 hotplug_callback_handle = 0;
 #ifdef __linux__
 #ifdef __GLIBC__
     hid_hotplug_callback_handle                 libusb_hotplug_callback_handle;

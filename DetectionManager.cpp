@@ -2123,12 +2123,10 @@ void DetectionManager::UpdateDetectorSettings()
 void DetectionManager::StartHIDHotplug()
 {
     /*-----------------------------------------------------*\
-    | One global callback per event and stack. DEVICE_LEFT  |
-    | resolves controllers by detection_path at event time, |
-    | not a stored pointer for a rescan to invalidate.      |
+    | One callback for both events: with two, a departure   |
+    | between the registrations would go unseen.            |
     \*-----------------------------------------------------*/
-    hid_hotplug_register_callback(0, 0, HID_API_HOTPLUG_EVENT_DEVICE_ARRIVED, HID_API_HOTPLUG_ENUMERATE, &DetectionManager::HotplugCallbackFunction, nullptr, &hotplug_callback_handle);
-    hid_hotplug_register_callback(0, 0, HID_API_HOTPLUG_EVENT_DEVICE_LEFT,    0,                         &DetectionManager::UnplugCallbackFunction,  nullptr, &unplug_callback_handle);
+    hid_hotplug_register_callback(0, 0, HID_API_HOTPLUG_EVENT_DEVICE_ARRIVED | HID_API_HOTPLUG_EVENT_DEVICE_LEFT, HID_API_HOTPLUG_ENUMERATE, &DetectionManager::HotplugCallbackFunction, nullptr, &hotplug_callback_handle);
 
 #ifdef __linux__
 #ifdef __GLIBC__
@@ -2144,7 +2142,6 @@ void DetectionManager::StartHIDHotplug()
 void DetectionManager::StopHIDHotplug()
 {
     hid_hotplug_deregister_callback(hotplug_callback_handle);
-    hid_hotplug_deregister_callback(unplug_callback_handle);
 
 #ifdef __linux__
 #ifdef __GLIBC__
@@ -2171,8 +2168,13 @@ void DetectionManager::StopHIDHotplug()
 /*---------------------------------------------------------*\
 | HID hotplug callback functions                            |
 \*---------------------------------------------------------*/
-int DetectionManager::HotplugCallbackFunction(hid_hotplug_callback_handle /*callback_handle*/, hid_device_info *device, hid_hotplug_event event, void * /*user_data*/)
+int DetectionManager::HotplugCallbackFunction(hid_hotplug_callback_handle callback_handle, hid_device_info *device, hid_hotplug_event event, void *user_data)
 {
+    if(event == HID_API_HOTPLUG_EVENT_DEVICE_LEFT)
+    {
+        return(UnplugCallbackFunction(callback_handle, device, event, user_data));
+    }
+
     if(event == HID_API_HOTPLUG_EVENT_DEVICE_ARRIVED)
     {
         /*-------------------------------------------------*\
