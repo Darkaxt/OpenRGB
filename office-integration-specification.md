@@ -758,3 +758,7 @@ Keep DPI/surface lifecycle synchronized and no work while hidden.
 70. 0.9.25: K2, K4 and K5, and the attempt times of K1 (audit of 0.9.23 and 0.9.24,
     issues 3-12). Acceptance: native and Ambient CI green; audit AUTHORIZE; verified
     package; deployed with one restart; the connected lights online.
+
+71. 0.9.26: the search state after hotplug, the kind of each light, the first map after a
+    complete search, and a locked copy of the device list (issues 13-16, 20, 21).
+    Acceptance as in stage 70; in the snapshot no search runs and every light has a kind.
