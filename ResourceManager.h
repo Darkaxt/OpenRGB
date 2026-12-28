@@ -90,7 +90,7 @@ public:
     PluginManagerInterface*             GetPluginManager();
     ProfileManager*                     GetProfileManager();
     std::vector<RGBController*>&        GetRGBControllers();
-    std::vector<RGBControllerInterface*>&   GetRGBControllerInterfaces();
+    std::vector<RGBControllerInterface*>    GetRGBControllerInterfaces();
     NetworkServer*                      GetServer();
     SettingsManager*                    GetSettingsManager();
 

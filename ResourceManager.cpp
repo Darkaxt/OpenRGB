@@ -580,8 +580,14 @@ std::vector<RGBController*>& ResourceManager::GetRGBControllers()
     return(rgb_controllers);
 }
 
-std::vector<RGBControllerInterface*>& ResourceManager::GetRGBControllerInterfaces()
+std::vector<RGBControllerInterface*> ResourceManager::GetRGBControllerInterfaces()
 {
+    /*-----------------------------------------------------*\
+    | A copy: UpdateDeviceList clears and refills the list  |
+    | on another thread while plugins read it               |
+    \*-----------------------------------------------------*/
+    std::lock_guard<std::mutex> lock(DeviceListChangeMutex);
+
     return(rgb_controller_interfaces);
 }
 
