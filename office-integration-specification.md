@@ -1,5 +1,9 @@
 # OpenRGB office integration and ambience
 
+The January upstream maintenance requirements are supplemented by
+`office-upstream-maintenance-202701.md`; current tracking is
+[stage issue 22](https://github.com/Darkaxt/OpenRGB/issues/22).
+
 Authoritative scope, 2026-11-04: user clarified that device integration is an
 intermediate milestone and that the requested endpoint includes working ambience.
 Continue autonomously through that endpoint. No desktop UI takeover. Existing
